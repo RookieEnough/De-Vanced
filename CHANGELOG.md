@@ -1,3 +1,9 @@
+## [1.6.5-dev.1](https://github.com/RookieEnough/De-Vanced/compare/v1.6.4...v1.6.5-dev.1) (2026-11-28)
+
+### 🐛 Bug Fixes
+
+* **Google Photos:** Hide "Uncertified device" dialog ([6dc7040](https://github.com/RookieEnough/De-Vanced/commit/6dc7040371fde3e3868785f5a0043bf109bb7d08))
+
 ## [1.6.4](https://github.com/RookieEnough/De-Vanced/compare/v1.6.3...v1.6.4) (2026-11-04)
 
 ### 🐛 Bug Fixes
