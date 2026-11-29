@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-29T08:56:27",
-  "description": "## [1.6.5](https://github.com/RookieEnough/De-Vanced/compare/v1.6.4...v1.6.5) (2026-11-29)\n\n### 🐛 Bug Fixes\n\n* **Google Photos:** Hide \"Uncertified device\" dialog ([6dc7040](https://github.com/RookieEnough/De-Vanced/commit/6dc7040371fde3e3868785f5a0043bf109bb7d08))",
-  "download_url": "https://github.com/RookieEnough/De-Vanced/releases/download/v1.6.5/patches-1.6.5.mpp",
+  "created_at": "2026-11-29T14:30:44",
+  "description": "## [1.6.6-dev.1](https://github.com/RookieEnough/De-Vanced/compare/v1.6.5...v1.6.6-dev.1) (2026-11-29)\n\n### 🐛 Bug Fixes\n\n* **Google Photos:** Hide \"Uncertified device\" dialog ([ebaf6ec](https://github.com/RookieEnough/De-Vanced/commit/ebaf6ecfd8afbbffc67c93e9edbc07bb51080071))",
+  "download_url": "https://github.com/RookieEnough/De-Vanced/releases/download/v1.6.6-dev.1/patches-1.6.6-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.6.5"
+  "version": "1.6.6-dev.1"
 }
