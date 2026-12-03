@@ -13,7 +13,7 @@ val spoofPackageVersionPatch = resourcePatch(
         "to date and never offers an update.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.MESSENGER)
+    compatibleWith(AppCompatibilities.MESSENGER, AppCompatibilities.GOOGLE_PHOTOS)
 
     val versionCodeOption = stringOption(
         key = "versionCode",
