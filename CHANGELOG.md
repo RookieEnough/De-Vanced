@@ -1,3 +1,9 @@
+## [1.6.7](https://github.com/RookieEnough/De-Vanced/compare/v1.6.6...v1.6.7) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* Update Google Photos compatibility declaration ([cf672d1](https://github.com/RookieEnough/De-Vanced/commit/cf672d10fec321ceb4674b3de0ea90af6297bcd2))
+
 ## [1.6.6](https://github.com/RookieEnough/De-Vanced/compare/v1.6.5...v1.6.6) (2026-11-29)
 
 ### 🐛 Bug Fixes
