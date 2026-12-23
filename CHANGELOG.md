@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/RookieEnough/De-Vanced/compare/v1.6.7...v1.7.0) (2026-12-23)
+
+### ✨ New Features
+
+* **Google Photos:** Add support for `8.2.1.1030128190` ([84887ab](https://github.com/RookieEnough/De-Vanced/commit/84887abdebd423beb2bca1fb9099e9d033935a91))
+
 ## [1.6.7](https://github.com/RookieEnough/De-Vanced/compare/v1.6.6...v1.6.7) (2026-12-22)
 
 ### 🐛 Bug Fixes

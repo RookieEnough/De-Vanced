@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.7",
+  "version": "1.7.0",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -571,6 +571,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "8.2.1.1030128190",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "7.92.0.977185651",
               "versionCodes": null,
               "isExperimental": false,
@@ -656,6 +663,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "8.2.1.1030128190",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "7.92.0.977185651",
               "versionCodes": null,
               "isExperimental": false,
@@ -713,6 +727,13 @@
           "appIconColor": "#FC3F3C",
           "signatures": null,
           "targets": [
+            {
+              "version": "8.2.1.1030128190",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "7.92.0.977185651",
               "versionCodes": null,
@@ -2007,6 +2028,13 @@
           "appIconColor": "#FC3F3C",
           "signatures": null,
           "targets": [
+            {
+              "version": "8.2.1.1030128190",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "7.92.0.977185651",
               "versionCodes": null,
