@@ -112,6 +112,7 @@ internal object AppCompatibilities {
         packageName = "com.google.android.apps.photos",
         appIconColor = 0xFC3F3C,
         targets = listOf(
+            AppTarget(version = "8.2.1.1030128190"),
             AppTarget(version = "7.92.0.977185651")
         )
     )
