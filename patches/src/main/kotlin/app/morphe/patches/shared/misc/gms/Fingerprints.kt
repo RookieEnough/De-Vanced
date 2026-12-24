@@ -28,7 +28,7 @@ internal object ServiceCheckFingerprint : Fingerprint(
 internal object GmsCoreSupportFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS_DESCRIPTOR,
     name = "getGmsCoreVendorGroupId",
-    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Ljava/lang/String;",
     parameters = listOf()
 )

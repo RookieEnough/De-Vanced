@@ -146,7 +146,7 @@ public class GmsCoreSupportPatch {
                 Logger.printInfo(() -> "GmsCore was not found");
                 // Cannot show a dialog and must show a toast,
                 // because on some installations the app crashes before a dialog can be displayed.
-                Utils.showToastLong("MicroG is not installed. Install it.");
+                Utils.showToastLong("MicroG 8.0 is not installed. Install it.");
                 open(getGmsCoreDownload());
                 return;
             }
@@ -268,12 +268,12 @@ public class GmsCoreSupportPatch {
     private static String getGmsCoreDownload() {
         //noinspection SwitchStatementWithTooFewBranches
         return switch (getGmsCoreVendorGroupId()) {
-            case "app.revanced" -> "https://morphe.software/microg";
+            case "app.morphe" -> "https://morphe.software/microg";
             default -> getGmsCoreVendorGroupId() + ".android.gms";
         };
     }
 
-    private static String getGmsCoreVendorGroupId() {
-        return "app.revanced"; // Modified during patching.
+    public static String getGmsCoreVendorGroupId() {
+        return "app.morphe"; // Modified during patching.
     }
 }
