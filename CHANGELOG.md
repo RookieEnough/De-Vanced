@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/RookieEnough/De-Vanced/compare/v1.7.0...v1.8.0) (2026-12-25)
+
+### ✨ New Features
+
+* **Google Photos - MicroG support:** Use Morphe MicroG 8.0 ([#203](https://github.com/RookieEnough/De-Vanced/issues/203)) ([f001735](https://github.com/RookieEnough/De-Vanced/commit/f001735efe8e605b58bcf32523e3b2c0b2d8807e))
+
 ## [1.8.0-dev.1](https://github.com/RookieEnough/De-Vanced/compare/v1.7.0...v1.8.0-dev.1) (2026-12-25)
 
 ### ✨ New Features
