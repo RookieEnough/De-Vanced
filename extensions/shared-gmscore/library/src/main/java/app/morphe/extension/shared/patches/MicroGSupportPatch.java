@@ -31,7 +31,7 @@ import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings("unused")
-public class GmsCoreSupportPatch {
+public class MicroGSupportPatch {
     private static final String GOOGLE_PHOTOS_PACKAGE_NAME = "com.google.android.apps.photos";
     private static final String GMS_CORE_PACKAGE_NAME
             = getGmsCoreVendorGroupId() + ".android.gms";
@@ -58,7 +58,7 @@ public class GmsCoreSupportPatch {
 
     /**
      * @return If the current package name is the same as the original unpatched app.
-     *         If `GmsCore support` was not included during patching, this returns true;
+     *         If `MicroG support` was not included during patching, this returns true;
      */
     public static boolean isPackageNameOriginal(Context context) {
         String originalPackageName = getOriginalPackageName();
@@ -124,13 +124,13 @@ public class GmsCoreSupportPatch {
     public static void checkGmsCore(Activity context) {
         try {
             // Verify the user has not included GmsCore for a root installation.
-            // GmsCore Support changes the package name, but with a mounted installation
+            // MicroG support changes the package name, but with a mounted installation
             // all manifest changes are ignored and the original package name is used.
             if (isPackageNameOriginal(context)) {
-                Logger.printInfo(() -> "App is mounted with root, but GmsCore patch was included");
+                Logger.printInfo(() -> "App is mounted with root, but MicroG patch was included");
                 // Cannot use localize text here, since the app will load resources
                 // from the unpatched app and all patch strings are missing.
-                Utils.showToastLong("The 'GmsCore support' patch breaks mount installations");
+                Utils.showToastLong("The 'MicroG support' patch breaks mount installations");
 
                 // Do not exit. If the app exits before launch completes (and without
                 // opening another activity), then on some devices such as Pixel phone Android 10
