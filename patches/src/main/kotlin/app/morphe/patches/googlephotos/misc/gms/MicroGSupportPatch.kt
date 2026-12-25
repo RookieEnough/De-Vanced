@@ -9,16 +9,16 @@ import app.morphe.patches.googlephotos.misc.gms.Constants.MORPHE_PHOTOS_PACKAGE_
 import app.morphe.patches.googlephotos.misc.gms.Constants.PHOTOS_PACKAGE_NAME
 import app.morphe.patches.googlephotos.misc.login.selectedAccountPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatch
+import app.morphe.patches.shared.misc.gms.microGSupportPatch
 import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val gmsCoreSupportPatch = gmsCoreSupportPatch(
+val microGSupportPatch = microGSupportPatch(
     fromPackageName = PHOTOS_PACKAGE_NAME,
     toPackageName = MORPHE_PHOTOS_PACKAGE_NAME,
     mainActivityOnCreateFingerprint = HomeActivityOnCreateFingerprint,
     extensionPatch = sharedExtensionPatch,
-    gmsCoreSupportResourcePatchFactory = ::gmsCoreSupportResourcePatch,
+    microGSupportResourcePatchFactory = ::microGSupportResourcePatch,
     executeBlock = {
         // Photos' bundled Google Play Services availability check rejects GmsCore's signature.
         // Returning SUCCESS keeps account/profile initialization and Maps-backed views usable.
@@ -29,8 +29,8 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     compatibleWith(AppCompatibilities.GOOGLE_PHOTOS)
 }
 
-private fun gmsCoreSupportResourcePatch(appPermissionReplacements: MutableMap<String, String>) =
-    app.morphe.patches.shared.misc.gms.gmsCoreSupportResourcePatch(
+private fun microGSupportResourcePatch(appPermissionReplacements: MutableMap<String, String>) =
+    app.morphe.patches.shared.misc.gms.microGSupportResourcePatch(
         fromPackageName = PHOTOS_PACKAGE_NAME,
         toPackageName = MORPHE_PHOTOS_PACKAGE_NAME,
         spoofedPackageSignature = "24bb24c05e47e0aefa68a58a766179d9b613a600",

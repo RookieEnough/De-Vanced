@@ -34,12 +34,12 @@ import org.w3c.dom.Element
 import org.w3c.dom.Node
 
 internal const val EXTENSION_CLASS_DESCRIPTOR =
-    "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
+    "Lapp/morphe/extension/shared/patches/MicroGSupportPatch;"
 
 /**
- * Old vendor id for maximum backwards compatibility.
+ * Package name prefix of Morphe MicroG 8.0 and later. Older versions use "app.revanced".
  */
-internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
+internal const val GMS_CORE_VENDOR_GROUP_ID = "app.morphe"
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
@@ -54,18 +54,18 @@ internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
  * @param executeBlock The additional execution block of the patch.
  * @param block The additional block to build the patch.
  */
-fun gmsCoreSupportPatch(
+fun microGSupportPatch(
     fromPackageName: String,
     toPackageName: String,
     primeMethodFingerprint: Fingerprint? = null,
     earlyReturnFingerprints: Set<Fingerprint> = setOf(),
     mainActivityOnCreateFingerprint: Fingerprint,
     extensionPatch: Patch<*>,
-    gmsCoreSupportResourcePatchFactory: (MutableMap<String, String>) -> Patch<*>,
+    microGSupportResourcePatchFactory: (MutableMap<String, String>) -> Patch<*>,
     executeBlock: BytecodePatchContext.() -> Unit = {},
     block: BytecodePatchBuilder.() -> Unit = {},
 ) = bytecodePatch(
-    name = "GmsCore support",
+    name = "MicroG support",
     description = "Allows the app to work without root by using a different package name when patched " +
         "using a GmsCore instead of Google Play Services.",
 ) {
@@ -74,7 +74,7 @@ fun gmsCoreSupportPatch(
 
     dependsOn(
         cloneAppPatch,
-        gmsCoreSupportResourcePatchFactory(appPermissionReplacements),
+        microGSupportResourcePatchFactory(appPermissionReplacements),
         extensionPatch,
     )
 
@@ -226,7 +226,7 @@ fun gmsCoreSupportPatch(
         )
 
         // Change the vendor of GmsCore in the extension.
-        GmsCoreSupportFingerprint.method.returnEarly(
+        MicroGSupportFingerprint.method.returnEarly(
             GMS_CORE_VENDOR_GROUP_ID
         )
 
@@ -514,7 +514,7 @@ private object Constants {
  * @param executeBlock The additional execution block of the patch.
  * @param block The additional block to build the patch.
  */
-fun gmsCoreSupportResourcePatch(
+fun microGSupportResourcePatch(
     fromPackageName: String,
     toPackageName: String,
     spoofedPackageSignature: String,
