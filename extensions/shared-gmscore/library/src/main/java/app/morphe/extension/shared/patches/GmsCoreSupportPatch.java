@@ -146,7 +146,7 @@ public class GmsCoreSupportPatch {
                 Logger.printInfo(() -> "GmsCore was not found");
                 // Cannot show a dialog and must show a toast,
                 // because on some installations the app crashes before a dialog can be displayed.
-                Utils.showToastLong("MicroG 8.0 is not installed. Install it.");
+                Utils.showToastLong("MicroG is not installed. Install it.");
                 open(getGmsCoreDownload());
                 return;
             }
