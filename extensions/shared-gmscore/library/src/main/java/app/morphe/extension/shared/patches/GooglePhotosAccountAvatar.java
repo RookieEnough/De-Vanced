@@ -66,7 +66,7 @@ import app.morphe.extension.shared.Utils;
  * authentication itself.</p>
  */
 final class GooglePhotosAccountAvatar {
-    private static final String ACCOUNT_TYPE = "app.revanced";
+    private static final String ACCOUNT_TYPE = MicroGSupportPatch.getGmsCoreVendorGroupId();
     private static final String RESOURCE_PACKAGE_NAME = "com.google.android.apps.photos";
     private static final String PROFILE_TOKEN_TYPE =
             "oauth2:openid https://www.googleapis.com/auth/mobileapps.native "
