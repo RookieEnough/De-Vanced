@@ -29,12 +29,6 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APKM,
     )
 
-    val ANGULUS = Compatibility(
-        name = "Angulus",
-        packageName = "com.drinkplusplus.angulus",
-        appIconColor = 0x2196F3,
-    )
-
     val BANDCAMP = Compatibility(
         name = "Bandcamp",
         packageName = "com.bandcamp.android",
