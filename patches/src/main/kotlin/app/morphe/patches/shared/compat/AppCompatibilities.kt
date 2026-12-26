@@ -80,12 +80,6 @@ internal object AppCompatibilities {
         )
     )
 
-    val NU_NL = Compatibility(
-        name = "NU.nl",
-        packageName = "nl.sanomamedia.android.nu",
-        appIconColor = 0xE2001A,
-    )
-
     val PHOTOSHOP_MIX = Compatibility(
         name = "Photoshop Mix",
         packageName = "com.adobe.photoshopmix",
