@@ -1,15 +1,12 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "1.9.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
       "description": "Makes Facebook's native dark themes use pure-black AMOLED surfaces.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch",
-        "ResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -21,6 +18,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -40,10 +38,7 @@
       "name": "Add 'Give Kudos' button to 'Group Activity'",
       "description": "Adds a button that triggers the same action as shaking your phone would.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch",
-        "ResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -52,6 +47,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -69,9 +65,7 @@
       "name": "Add activity export",
       "description": "Adds an \"Export GPX\" item to the activity overflow menu, which saves the activity's GPS track as a GPX file in Downloads/Strava.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -80,6 +74,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -97,9 +92,7 @@
       "name": "Add media download",
       "description": "Extends the full-screen media viewer menu with items to copy or open their URLs or download them directly.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -108,6 +101,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -125,9 +119,7 @@
       "name": "Add route export",
       "description": "Allows exporting and downloading Strava routes as GPX or TCX files directly from the app.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -136,6 +128,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -153,7 +146,7 @@
       "name": "Always allow deep-linking",
       "description": "Open Amazon links, even if the app is not set to handle Amazon links.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.amazon.mShop.android.shopping",
@@ -162,6 +155,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#FF9900",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -179,7 +173,7 @@
       "name": "Block Snowplow tracking",
       "description": "Blocks Snowplow analytics. See https://snowplow.io for more information.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -188,6 +182,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -205,7 +200,7 @@
       "name": "Bypass login",
       "description": "Allows the use of the app after its discontinuation.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.adobe.photoshopmix",
@@ -214,6 +209,7 @@
           "apkFileType": null,
           "appIconColor": "#31A8FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -231,9 +227,7 @@
       "name": "Clean Home feed",
       "description": "Hides Home Reels panels, the Stories tray, and exact recommendation feed units.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -245,6 +239,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -264,7 +259,7 @@
       "name": "Clone app",
       "description": "Changes the app package name to allow installing the same app multiple times. By default \".morphe\" is appended to the package name. Each cloned install must use a unique package name. Cloning does not work with all apps and using this patch may cause app crashes or other unexpected behavior.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": null,
       "options": [
         {
@@ -302,21 +297,7 @@
       "name": "De-Vanced Settings",
       "description": "Adds De-Vanced controls to Facebook Profile Settings.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch",
-        "ResourcePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -328,6 +309,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -347,7 +329,7 @@
       "name": "Disable Quick Edit",
       "description": "Prevents the Quick Edit prompt from popping up.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -356,6 +338,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -373,7 +356,7 @@
       "name": "Disable ads",
       "description": null,
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.myprog.hexedit",
@@ -382,6 +365,7 @@
           "apkFileType": null,
           "appIconColor": "#607D8B",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -399,9 +383,7 @@
       "name": "Disable all ads",
       "description": "Blocks Facebook sponsored feed units, Stories ads, Reels ads, Marketplace ads, and Instant Games/Audience Network ads.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -413,6 +395,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -432,9 +415,7 @@
       "name": "Disable analytics and telemetry",
       "description": "Blocks Facebook Analytics2, Falco, Papaya, QPL, XAnalytics, crash/trace uploads, and attribution trackers.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -446,6 +427,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -465,9 +447,7 @@
       "name": "Disable auto refresh",
       "description": "Keeps the current feed position when you return to Facebook within ten minutes.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -479,6 +459,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -498,7 +479,7 @@
       "name": "Disable typing indicator",
       "description": "Disables the indicator while typing a message.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -507,6 +488,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -527,9 +509,7 @@
       "name": "Download Media",
       "description": "Adds a native-styled Download media action to Facebook Reels and Stories menus.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -541,6 +521,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -560,7 +541,7 @@
       "name": "Enable DCIM folders backup control",
       "description": "Disables always on backup for the Camera and other DCIM folders, allowing you to control backup for each folder individually. This will make the app default to having no folders backed up.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
@@ -569,6 +550,7 @@
           "apkFileType": null,
           "appIconColor": "#FC3F3C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "8.2.1.1030128190",
@@ -593,7 +575,7 @@
       "name": "Enable password login",
       "description": "Re-enables password login after having used an OTP code.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -602,6 +584,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -619,9 +602,7 @@
       "name": "Facebook signature compatibility",
       "description": "Keeps Facebook first-party navigation working after signing with the established De-Vanced key.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -633,6 +614,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -652,7 +634,7 @@
       "name": "Fix selected account persistence",
       "description": "Prevents Google Photos from clearing the selected account after cold start when using MicroG.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
@@ -661,6 +643,7 @@
           "apkFileType": null,
           "appIconColor": "#FC3F3C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "8.2.1.1030128190",
@@ -685,7 +668,7 @@
       "name": "Force enable FreePhone",
       "description": "Enables the FreePhone menu in the navigation drawer even on devices that do not support eSIM.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "de.gmx.mobile.android.mail",
@@ -694,6 +677,7 @@
           "apkFileType": null,
           "appIconColor": "#003399",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -711,7 +695,7 @@
       "name": "Hide Ads",
       "description": "Hides ad banners between chats.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.viber.voip",
@@ -720,6 +704,7 @@
           "apkFileType": null,
           "appIconColor": "#7360F2",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "25.9.2.0",
@@ -744,7 +729,7 @@
       "name": "Hide Facebook buttons",
       "description": "Hides buttons and shortcuts that open Facebook.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -753,6 +738,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -773,7 +759,7 @@
       "name": "Hide OneDrive migration",
       "description": "Hides the OneDrive migration prompt when opening Microsoft Office Lens.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.microsoft.office.officelens",
@@ -782,6 +768,7 @@
           "apkFileType": null,
           "appIconColor": "#D73E01",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "16.0.19628.20008",
@@ -799,7 +786,7 @@
       "name": "Hide Premium upgrade button",
       "description": "Hides the Premium upgrade button in the navigation drawer.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "de.gmx.mobile.android.mail",
@@ -808,6 +795,7 @@
           "apkFileType": null,
           "appIconColor": "#003399",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -825,33 +813,7 @@
       "name": "Hide ads",
       "description": null,
       "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.drinkplusplus.angulus",
-          "name": "Angulus",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#2196F3",
-          "signatures": null,
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide ads",
-      "description": null,
-      "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.cricbuzz.android",
@@ -860,6 +822,7 @@
           "apkFileType": null,
           "appIconColor": "#009270",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "6.24.01",
@@ -877,7 +840,7 @@
       "name": "Hide ads",
       "description": "Hides sponsored ads.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "de.gmx.mobile.android.mail",
@@ -886,6 +849,7 @@
           "apkFileType": null,
           "appIconColor": "#003399",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -903,7 +867,7 @@
       "name": "Hide ads",
       "description": null,
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.letterboxd.letterboxd",
@@ -912,34 +876,7 @@
           "apkFileType": null,
           "appIconColor": "#00B020",
           "signatures": null,
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide ads",
-      "description": "Hide ads and sponsored articles in list pages and remove pre-roll ads on videos.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "nl.sanomamedia.android.nu",
-          "name": "NU.nl",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#E2001A",
-          "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -957,7 +894,7 @@
       "name": "Hide ads",
       "description": "Hides all video ads.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.peacocktv.peacockandroid",
@@ -966,6 +903,7 @@
           "apkFileType": null,
           "appIconColor": "#000000",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "7.9.21",
@@ -983,7 +921,7 @@
       "name": "Hide ads",
       "description": null,
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "jp.pxv.android",
@@ -992,6 +930,7 @@
           "apkFileType": null,
           "appIconColor": "#0096FA",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "6.141.1",
@@ -1023,9 +962,7 @@
       "name": "Hide distractions",
       "description": "Hides elements that are not essential.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -1034,6 +971,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -1115,7 +1053,7 @@
       "name": "Hide inbox ads",
       "description": "Hides ads in inbox.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1124,6 +1062,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -1144,7 +1083,7 @@
       "name": "Hide inbox stories and notes tray",
       "description": "Hides the stories and notes horizontal tray at the top of the inbox.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1153,6 +1092,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -1173,7 +1113,7 @@
       "name": "Hide inbox subtabs",
       "description": "Hides Home and Channels tabs between active now tray and chats.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1182,6 +1122,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -1202,7 +1143,7 @@
       "name": "Hide navigation buttons",
       "description": "Permanently hides navigation bar buttons, such as Explore and Marketplace.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.viber.voip",
@@ -1211,6 +1152,7 @@
           "apkFileType": null,
           "appIconColor": "#7360F2",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "25.9.2.0",
@@ -1272,9 +1214,7 @@
       "name": "Hide update popup",
       "description": "Prevents the update popup from showing up.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.microblink.photomath",
@@ -1283,6 +1223,7 @@
           "apkFileType": null,
           "appIconColor": "#D23F3F",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -1300,11 +1241,7 @@
       "name": "Material You theme",
       "description": "Tints Facebook's dark theme with the phone's wallpaper palette.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch",
-        "BytecodePatch",
-        "ResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -1316,6 +1253,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -1335,9 +1273,7 @@
       "name": "Media quality controls",
       "description": "Applies De-Vanced resolution choices to Facebook Reels and video Stories.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -1349,6 +1285,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -1368,7 +1305,7 @@
       "name": "Messenger install compatibility",
       "description": "Namespaces Facebook's shared signature permissions so official Messenger installs beside a re-signed Facebook build.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -1380,6 +1317,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -1399,13 +1337,7 @@
       "name": "MicroG support",
       "description": "Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services.",
       "default": true,
-      "dependencies": [
-        "ResourcePatch",
-        "ResourcePatch",
-        "BytecodePatch",
-        "BytecodePatch",
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
@@ -1414,6 +1346,7 @@
           "apkFileType": null,
           "appIconColor": "#FC3F3C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "8.2.1.1030128190",
@@ -1438,9 +1371,7 @@
       "name": "Open Marketplace on launch",
       "description": "Opens Marketplace when Facebook is started from its launcher icon.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -1452,6 +1383,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -1471,7 +1403,7 @@
       "name": "Open links externally",
       "description": "Always opens links in your default browser instead of the in-app browser, regardless of the in-app setting.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1480,6 +1412,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -1500,9 +1433,7 @@
       "name": "Optimize Facebook",
       "description": "Suppresses explicit GC stalls, trims extension caches under memory pressure, and reduces render-time reflection.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -1514,6 +1445,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -1533,7 +1465,7 @@
       "name": "Overwrite media upload parameters",
       "description": "Overwrites the compression, resize and trim media (images and videos) parameters returned by Strava's server before upload.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -1542,6 +1474,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
@@ -1587,9 +1520,7 @@
       "name": "Picture-in-picture",
       "description": "Extends Facebook picture-in-picture to every supported video surface.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -1601,6 +1532,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -1620,7 +1552,7 @@
       "name": "Prevent log upload",
       "description": "Avoid uploading logs when the application crashes.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.amazon.mp3",
@@ -1629,6 +1561,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#FF9900",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.36.1",
@@ -1646,7 +1579,7 @@
       "name": "Prevent native JVM invalidation",
       "description": "Prevents Microsoft Lens's native signature check from clearing the JavaVM pointer and causing delayed crashes after the APK is re-signed.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.microsoft.office.officelens",
@@ -1655,6 +1588,7 @@
           "apkFileType": null,
           "appIconColor": "#D73E01",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "16.0.19628.20008",
@@ -1672,9 +1606,7 @@
       "name": "Reels 2x speed",
       "description": "Adds hold-to-speed and slide-to-lock gestures for Shorts.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -1686,6 +1618,7 @@
             "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
             "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
           ],
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "580.0.0.51.74",
@@ -1705,9 +1638,7 @@
       "name": "Remove Meta AI",
       "description": "Removes UI elements related to Meta AI.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1716,6 +1647,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -1736,7 +1668,7 @@
       "name": "Remove ads",
       "description": null,
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "net.binarymode.android.irplus",
@@ -1745,6 +1677,7 @@
           "apkFileType": null,
           "appIconColor": "#FF5722",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -1762,7 +1695,7 @@
       "name": "Remove device restrictions",
       "description": "Removes restrictions from using the app on any device. Requires mounting patched app over original.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.recorder",
@@ -1771,6 +1704,7 @@
           "apkFileType": null,
           "appIconColor": "#4285F4",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -1788,7 +1722,7 @@
       "name": "Remove play limits",
       "description": "Disables purchase nagging and playback limits of not purchased tracks.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.bandcamp.android",
@@ -1797,6 +1731,7 @@
           "apkFileType": null,
           "appIconColor": "#629AA9",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -1814,7 +1749,7 @@
       "name": "Remove popular search time limit",
       "description": "Removes the 7-day trial countdown on popular search results so the free popular-search preview (30 works) never expires.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "jp.pxv.android",
@@ -1823,6 +1758,7 @@
           "apkFileType": null,
           "appIconColor": "#0096FA",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "6.141.1",
@@ -1854,7 +1790,7 @@
       "name": "Rename shared permissions",
       "description": "Rename certain permissions shared across Amazon apps. Applying this patch can fix installation errors, but can also break features in certain apps.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.amazon.mp3",
@@ -1863,6 +1799,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#FF9900",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.36.1",
@@ -1880,9 +1817,7 @@
       "name": "Show K1 token(s)",
       "description": "Shows the K1 authentication token(s) in a dialog and logs it to logcat for pairing with GadgetBridge without requiring root access.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.nothing.smartcenter",
@@ -1891,6 +1826,7 @@
           "apkFileType": null,
           "appIconColor": "#000000",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -1908,9 +1844,7 @@
       "name": "Skip ads",
       "description": "Skip ads between the tracks.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.amazon.mp3",
@@ -1919,6 +1853,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#FF9900",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.36.1",
@@ -1936,7 +1871,7 @@
       "name": "Skip ads",
       "description": "Automatically skips ads.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.disney.disneyplus",
@@ -1945,32 +1880,7 @@
           "apkFileType": null,
           "appIconColor": "#09A9B8",
           "signatures": null,
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Spoof certificate",
-      "description": "Spoofs the X-Android-Cert header to allow push messages.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "nl.sanomamedia.android.nu",
-          "name": "NU.nl",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#E2001A",
-          "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -1988,9 +1898,7 @@
       "name": "Spoof device ID",
       "description": "Spoofs device ID to mitigate manual bans by developers.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.microblink.photomath",
@@ -1999,6 +1907,7 @@
           "apkFileType": null,
           "appIconColor": "#D23F3F",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -2016,9 +1925,7 @@
       "name": "Spoof features",
       "description": "Spoofs the device to enable Google Pixel exclusive features, including unlimited storage.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
@@ -2027,6 +1934,7 @@
           "apkFileType": null,
           "appIconColor": "#FC3F3C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "8.2.1.1030128190",
@@ -2097,7 +2005,7 @@
       "name": "Spoof package version",
       "description": "Sets a very high version code so the Play Store treats the app as already up to date and never offers an update.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2106,6 +2014,7 @@
           "apkFileType": null,
           "appIconColor": "#0866FF",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "586.0.0.55.92",
@@ -2136,7 +2045,7 @@
       "name": "Unlimited track skipping",
       "description": "Unlocks the ability to skip tracks without restriction.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.amazon.mp3",
@@ -2145,6 +2054,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#FF9900",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.36.1",
@@ -2162,9 +2072,7 @@
       "name": "Unlock Unlimited",
       "description": "Unlock Music Unlimited features.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.amazon.mp3",
@@ -2173,6 +2081,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#FF9900",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.36.1",
@@ -2190,7 +2099,7 @@
       "name": "Unlock app icons",
       "description": null,
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.letterboxd.letterboxd",
@@ -2199,6 +2108,7 @@
           "apkFileType": null,
           "appIconColor": "#00B020",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -2216,10 +2126,7 @@
       "name": "Unlock plus",
       "description": null,
       "default": true,
-      "dependencies": [
-        "BytecodePatch",
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.microblink.photomath",
@@ -2228,6 +2135,7 @@
           "apkFileType": null,
           "appIconColor": "#D23F3F",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": null,
@@ -2245,7 +2153,7 @@
       "name": "Unlock pro",
       "description": null,
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "ginlemon.iconpackstudio",
@@ -2254,6 +2162,7 @@
           "apkFileType": null,
           "appIconColor": "#F4287D",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "2.2 build 016",
@@ -2271,7 +2180,7 @@
       "name": "Unlock subscription features",
       "description": "Unlocks \"Routes\", \"Matched Runs\" and \"Segment Efforts\".",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.strava",
@@ -2280,6 +2189,7 @@
           "apkFileType": null,
           "appIconColor": "#FC6925",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "477.14",
