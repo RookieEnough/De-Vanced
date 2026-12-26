@@ -11,13 +11,12 @@ package app.morphe.patches.facebook.feed.refresh
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.facebook.shared.Constants
-import app.morphe.patches.facebook.shared.FacebookTargets
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
-import app.morphe.util.getFreeRegisterProvider
 
 private val extensionPatch = sharedExtensionPatch("facebook", false)
 
@@ -26,7 +25,7 @@ private const val RETURN_REFRESH =
 private const val SKIP = "$RETURN_REFRESH->shouldSkip()Z"
 
 @Suppress("unused")
-val blockReturnRefreshPatch = bytecodePatch(
+val blockReturnRefreshPatch = patch(
     name = "Disable auto refresh",
     description = "Keeps the current feed position when you return to Facebook within ten minutes.",
 ) {
@@ -34,10 +33,6 @@ val blockReturnRefreshPatch = bytecodePatch(
     dependsOn(extensionPatch)
 
     execute {
-        if (packageMetadata.versionName != FacebookTargets.V580) {
-            return@execute
-        }
-
         val callback = ReturnRefreshCallbackFingerprint.method
         callback.skipBriefReturnRefresh()
         println(

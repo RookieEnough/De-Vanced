@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.iconpackstudio.misc.pro
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val unlockProPatch = bytecodePatch(
+val unlockProPatch = patch(
     name = "Unlock pro",
 ) {
     compatibleWith(AppCompatibilities.ICON_PACK_STUDIO)

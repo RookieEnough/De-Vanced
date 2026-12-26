@@ -4,11 +4,13 @@
  */
 package app.morphe.patches.messenger.layout
 
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.findMutableMethodOf
-import app.morphe.util.getReference
-import app.morphe.util.returnEarly
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
@@ -39,7 +41,7 @@ private val FACEBOOK_ENTRY_POINT_CLASSES = setOf(
 )
 
 @Suppress("unused")
-val hideFacebookButtonPatch = bytecodePatch(
+val hideFacebookButtonPatch = patch(
     name = "Hide Facebook buttons",
     description = "Hides buttons and shortcuts that open Facebook.",
 ) {

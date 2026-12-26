@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.gmxmail.layout
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val hidePremiumUpgradeButtonPatch = bytecodePatch(
+val hidePremiumUpgradeButtonPatch = patch(
     name = "Hide Premium upgrade button",
     description = "Hides the Premium upgrade button in the navigation drawer.",
 ) {

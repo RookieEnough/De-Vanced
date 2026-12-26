@@ -7,15 +7,14 @@ package app.morphe.patches.facebook.quality
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.facebook.shared.Constants
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
-import app.morphe.util.getFreeRegisterProvider
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -28,7 +27,7 @@ private const val DOWNLOADER =
     "Lapp/morphe/extension/facebook/MediaDownloader;"
 
 @Suppress("unused")
-val mediaQualityPatch = bytecodePatch(
+val mediaQualityPatch = patch(
     name = "Media quality controls",
     description = "Applies De-Vanced resolution choices to Facebook Reels and video Stories.",
 ) {

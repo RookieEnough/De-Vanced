@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Java
-        uses: actions/setup-java@v5.7.0
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '21'
@@ -37,10 +37,11 @@ jobs:
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release
-        uses: cycjimmy/semantic-release-action@v6
+        uses: cycjimmy/semantic-release-action@v8
         id: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
 
       - name: Attest
         if: steps.release.outputs.new_release_published == 'true'
@@ -48,3 +49,39 @@ jobs:
         with:
           subject-name: 'Morphe Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-*.mpp
+
+  # Keeps dev in sync with every change to main, with or without a release.
+  # This must run after the release job, because release commits do not trigger workflows.
+  backmerge:
+    name: Back merge main to dev
+    needs: release
+    # Runs even if the release failed, so the branches stay in sync.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The latest main, including any release commits.
+          ref: main
+          fetch-depth: 0
+
+      - name: Back merge main to dev
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Fast-forward if possible, to avoid a merge commit.
+          if git push origin main:dev; then
+            exit 0
+          fi
+
+          echo "Cannot fast-forward dev. Merging main into dev."
+          git checkout dev
+          if ! git merge main -m 'chore: Merge branch `main` to `dev` [skip ci]'; then
+            echo "::error::Merge conflicts. Merge main into dev manually."
+            exit 1
+          fi
+          git push origin dev

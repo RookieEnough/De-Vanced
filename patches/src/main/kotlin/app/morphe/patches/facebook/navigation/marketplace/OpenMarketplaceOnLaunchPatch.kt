@@ -12,12 +12,12 @@ package app.morphe.patches.facebook.navigation.marketplace
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefByOrNull
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.facebook.shared.Constants
-import app.morphe.patches.facebook.shared.FacebookTargets
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderInstruction
@@ -39,7 +39,7 @@ private const val MARKETPLACE_SET_SANITIZED_INTENT =
     "$MARKETPLACE_ROUTE->setMarketplaceSanitizedIntent(Landroid/app/Activity;Landroid/content/Intent;)V"
 
 @Suppress("unused")
-val openMarketplaceOnLaunchPatch = bytecodePatch(
+val openMarketplaceOnLaunchPatch = patch(
     name = PATCH,
     description = "Opens Marketplace when Facebook is started from its launcher icon.",
 ) {
@@ -47,8 +47,6 @@ val openMarketplaceOnLaunchPatch = bytecodePatch(
     dependsOn(extensionPatch)
 
     execute {
-        if (packageMetadata.versionName != FacebookTargets.V580) return@execute
-
         val picker = StartTabPickerFingerprint.method
         val handOverMethod = SanitizedIntentHandOverFingerprint.method
         val gateMethod = StartPositionGateFingerprint.method
@@ -73,7 +71,7 @@ val openMarketplaceOnLaunchPatch = bytecodePatch(
     }
 }
 
-private fun BytecodePatchContext.declaredInHierarchy(
+private fun declaredInHierarchy(
     type: String,
     name: String,
     vararg parameters: String,

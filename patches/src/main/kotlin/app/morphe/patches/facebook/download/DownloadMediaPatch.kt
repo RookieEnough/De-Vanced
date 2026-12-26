@@ -7,18 +7,17 @@ package app.morphe.patches.facebook.download
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.facebook.shared.Constants
-import app.morphe.patches.facebook.shared.FacebookTargets
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
-import app.morphe.util.findFreeRegister
-import app.morphe.util.getFreeRegisterProvider
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private val extensionPatch = sharedExtensionPatch("facebook", false)
@@ -32,7 +31,7 @@ private fun MutableMethod.addBeforeReturns(instructions: String) {
 }
 
 @Suppress("unused")
-val downloadMediaPatch = bytecodePatch(
+val downloadMediaPatch = patch(
     name = "Download Media",
     description = "Adds a native-styled Download media action to Facebook Reels and Stories menus.",
 ) {
@@ -186,74 +185,36 @@ val downloadMediaPatch = bytecodePatch(
             """.trimIndent(),
         )
 
-        if (packageMetadata.versionName == FacebookTargets.V580) {
-            val moreSheet = Reels580MoreSheetFingerprint.method
-            val moreSheetReturns = moreSheet.implementation!!.instructions
-                .withIndex()
-                .filter { (_, instruction) ->
-                    instruction.opcode == Opcode.RETURN_VOID
-                }
-                .map { (index, _) -> index }
-            check(moreSheetReturns.isNotEmpty()) {
-                "580 Reels more sheet has no return site"
+        val moreSheet = Reels580MoreSheetFingerprint.method
+        val moreSheetReturns = moreSheet.implementation!!.instructions
+            .withIndex()
+            .filter { (_, instruction) ->
+                instruction.opcode == Opcode.RETURN_VOID
             }
-            moreSheetReturns.asReversed().forEach { index ->
-                val freeRegisters = moreSheet.getFreeRegisterProvider(index, 2)
-                val contextRegister = freeRegisters.getFreeRegister4Bit()
-                val menuRegister = freeRegisters.getFreeRegister4Bit()
-                moreSheet.addInstructions(
-                    index,
-                    """
-                        move-object/from16 v$contextRegister, p3
-                        move-object/from16 v$menuRegister, p8
-                        invoke-static {v$contextRegister, v$menuRegister}, Lapp/morphe/extension/facebook/MediaDownloader;->finalizeReelsMoreSheet(Ljava/lang/Object;Ljava/lang/Object;)V
-                    """.trimIndent(),
-                )
-            }
-
-            println(
-                "[DownloadMediaPatch] 580 overflow=" +
-                    ReelsOverflowBuilderFingerprint.classDef.type +
-                    "->" + ReelsOverflowBuilderFingerprint.method.name +
-                    " moreSheet=" + moreSheet.definingClass +
-                    "->" + moreSheet.name,
-            )
-            return@execute
+            .map { (index, _) -> index }
+        check(moreSheetReturns.isNotEmpty()) {
+            "580 Reels more sheet has no return site"
         }
-
-        val returnedMenus =
-            ReelsReturnedMenu578Fingerprint.methodOrNull
-                ?: ReelsReturnedMenuFingerprint.methodOrNull
-                ?: error("Reels returned-menu producer was not resolved")
-        val returnSites = returnedMenus.implementation!!.instructions.withIndex()
-            .filter { (_, instruction) -> instruction.opcode == Opcode.RETURN_OBJECT }
-            .map { (index, instruction) ->
-                index to (instruction as OneRegisterInstruction).registerA
-            }
-        check(returnSites.isNotEmpty()) {
-            "Reels returned-menu sites were not resolved"
-        }
-        returnSites.asReversed().forEach { (index, returnRegister) ->
-            val ownerRegister =
-                returnedMenus.findFreeRegister(index, returnRegister)
-            val menuRegister =
-                returnedMenus.findFreeRegister(index, returnRegister, ownerRegister)
-            check(ownerRegister <= 15 && menuRegister <= 15) {
-                "Reels returned-menu hook needs two 4-bit registers"
-            }
-            returnedMenus.addInstructions(
+        moreSheetReturns.asReversed().forEach { index ->
+            val freeRegisters = moreSheet.getFreeRegisterProvider(index, 2)
+            val contextRegister = freeRegisters.getFreeRegister4Bit()
+            val menuRegister = freeRegisters.getFreeRegister4Bit()
+            moreSheet.addInstructions(
                 index,
                 """
-                    move-object/from16 v$ownerRegister, p0
-                    move-object/from16 v$menuRegister, v$returnRegister
-                    invoke-static {v$ownerRegister, v$menuRegister}, Lapp/morphe/extension/facebook/MediaDownloader;->finalizeReturnedReelsMenu(Ljava/lang/Object;Ljava/lang/Object;)V
+                    move-object/from16 v$contextRegister, p3
+                    move-object/from16 v$menuRegister, p8
+                    invoke-static {v$contextRegister, v$menuRegister}, Lapp/morphe/extension/facebook/MediaDownloader;->finalizeReelsMoreSheet(Ljava/lang/Object;Ljava/lang/Object;)V
                 """.trimIndent(),
             )
         }
 
         println(
-            "[DownloadMediaPatch] Installed native Story and Reels menu actions" +
-                " returned=${returnedMenus.definingClass}->${returnedMenus.name}",
+            "[DownloadMediaPatch] 580 overflow=" +
+                ReelsOverflowBuilderFingerprint.classDef.type +
+                "->" + ReelsOverflowBuilderFingerprint.method.name +
+                " moreSheet=" + moreSheet.definingClass +
+                "->" + moreSheet.name,
         )
     }
 }
@@ -300,18 +261,4 @@ object Reels580MoreSheetFingerprint : Fingerprint(
         "Ljava/util/List;",
     ),
     strings = listOf("fds_control_clear_mode"),
-)
-
-object ReelsReturnedMenuFingerprint : Fingerprint(
-    definingClass = "LX/ZIq;",
-    name = "A03",
-    returnType = "Ljava/util/List;",
-    parameters = emptyList(),
-)
-
-object ReelsReturnedMenu578Fingerprint : Fingerprint(
-    definingClass = "LX/Xko;",
-    name = "A03",
-    returnType = "Ljava/util/List;",
-    parameters = emptyList(),
 )

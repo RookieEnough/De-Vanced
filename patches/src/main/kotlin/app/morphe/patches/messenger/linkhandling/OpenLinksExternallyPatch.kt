@@ -1,11 +1,11 @@
 package app.morphe.patches.messenger.linkhandling
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val openLinksExternallyPatch = bytecodePatch(
+val openLinksExternallyPatch = patch(
     name = "Open links externally",
     description = "Always opens links in your default browser instead of the in-app browser, " +
         "regardless of the in-app setting.",

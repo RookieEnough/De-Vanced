@@ -9,14 +9,16 @@ package app.morphe.patches.strava.groupkudos
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.strava.misc.extension.sharedExtensionPatch
 import app.morphe.util.childElementsSequence
 import app.morphe.util.findElementByAttributeValueOrThrow
-import app.morphe.util.getFreeRegisterProvider
-import app.morphe.util.getReference
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -29,68 +31,50 @@ private const val GIVE_KUDOS_ON_CLICK_LISTENER_DESCRIPTOR =
 private const val ATTACH_LISTENER_METHOD_DESCRIPTOR = "$GIVE_KUDOS_ON_CLICK_LISTENER_DESCRIPTOR->" +
     "attach(Landroid/view/View;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V"
 
-private var kudosIdId = -1
-private var leaveIdId = -1
+private var kudosIdId = -1L
+private var leaveIdId = -1L
 
-private val addGiveKudosButtonToLayoutPatch = resourcePatch {
-    fun String.toResourceId() = substring(2).toInt(16)
-
+private val addGiveKudosButtonToLayoutPatch = patch {
     execute {
+        kudosIdId = resourceId(ResourceType.ID, "kudos")
 
-        document("res/values/public.xml").use { public ->
-            fun Sequence<Element>.firstByName(name: String) = first {
-                it.getAttribute("name") == name
-            }
+        document("res/layout/grouped_activities_dialog_group_tab.xml").use { layout ->
+            layout.childNodes.findElementByAttributeValueOrThrow(
+                "android:id",
+                "@id/leave_group_button_container"
+            ).apply {
+                // Change from "FrameLayout".
+                layout.renameNode(this, namespaceURI, "LinearLayout")
 
-            val publicElements = public.documentElement.childElementsSequence().filter {
-                it.tagName == "public"
-            }
-            val idElements = publicElements.filter {
-                it.getAttribute("type") == "id"
-            }
+                val leaveButton = childElementsSequence().first()
+                // Get "Leave Group" button ID for bytecode matching.
+                val leaveButtonIdName = leaveButton.getAttribute("android:id").substringAfter('/')
+                leaveIdId = resourceId(ResourceType.ID, leaveButtonIdName)
 
-            val kudosIdNode = idElements.firstByName("kudos").apply {
-                kudosIdId = getAttribute("id").toResourceId()
-            }
+                // Add surrounding padding to offset decrease on buttons.
+                setAttribute("android:paddingHorizontal", "@dimen/space_2xs")
 
-            document("res/layout/grouped_activities_dialog_group_tab.xml").use { layout ->
-                layout.childNodes.findElementByAttributeValueOrThrow(
-                    "android:id",
-                    "@id/leave_group_button_container"
-                ).apply {
-                    // Change from "FrameLayout".
-                    layout.renameNode(this, namespaceURI, "LinearLayout")
+                // Place buttons next to each other with equal width.
+                val kudosButton = leaveButton.apply {
+                    setAttribute("android:layout_width", "0dp")
+                    setAttribute("android:layout_weight", "1")
+                    // Decrease padding between buttons from "@dimen/button_large_padding" ...
+                    setAttribute("android:paddingHorizontal", "@dimen/space_xs")
+                }.cloneNode(true) as Element
+                kudosButton.apply {
+                    setAttribute("android:id", "@id/kudos")
+                    setAttribute("android:text", "@string/kudos_button")
+                }.let(::appendChild)
 
-                    val leaveButton = childElementsSequence().first()
-                    // Get "Leave Group" button ID for bytecode matching.
-                    val leaveButtonIdName = leaveButton.getAttribute("android:id").substringAfter('/')
-                    leaveIdId = idElements.firstByName(leaveButtonIdName).getAttribute("id").toResourceId()
-
-                    // Add surrounding padding to offset decrease on buttons.
-                    setAttribute("android:paddingHorizontal", "@dimen/space_2xs")
-
-                    // Place buttons next to each other with equal width.
-                    val kudosButton = leaveButton.apply {
-                        setAttribute("android:layout_width", "0dp")
-                        setAttribute("android:layout_weight", "1")
-                        // Decrease padding between buttons from "@dimen/button_large_padding" ...
-                        setAttribute("android:paddingHorizontal", "@dimen/space_xs")
-                    }.cloneNode(true) as Element
-                    kudosButton.apply {
-                        setAttribute("android:id", "@id/${kudosIdNode.getAttribute("name")}")
-                        setAttribute("android:text", "@string/kudos_button")
-                    }.let(::appendChild)
-
-                    // Downgrade emphasis of "Leave Group" button from "primary".
-                    leaveButton.setAttribute("app:emphasis", "secondary")
-                }
+                // Downgrade emphasis of "Leave Group" button from "primary".
+                leaveButton.setAttribute("app:emphasis", "secondary")
             }
         }
     }
 }
 
 @Suppress("unused")
-val addGiveGroupKudosButtonToGroupActivity = bytecodePatch(
+val addGiveGroupKudosButtonToGroupActivity = patch(
     name = "Add 'Give Kudos' button to 'Group Activity'",
     description = "Adds a button that triggers the same action as shaking your phone would.",
 ) {
@@ -113,7 +97,7 @@ val addGiveGroupKudosButtonToGroupActivity = bytecodePatch(
 
         InitFingerprint.method.apply {
             // Instructions that inflate the "Leave Group" button, which the "Give Kudos" button is cloned from.
-            val constLeaveIdIndex = indexOfFirstLiteralInstructionOrThrow(leaveIdId.toLong())
+            val constLeaveIdIndex = indexOfFirstLiteralInstructionOrThrow(leaveIdId)
             val findViewByIdInstruction = getInstruction<BuilderInstruction35c>(constLeaveIdIndex + 1)
             val fragmentRegister = findViewByIdInstruction.registerC
 

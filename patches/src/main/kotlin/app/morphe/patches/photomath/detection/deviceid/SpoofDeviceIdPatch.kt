@@ -4,14 +4,14 @@
  */
 package app.morphe.patches.photomath.detection.deviceid
 
-import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.photomath.detection.signature.signatureDetectionPatch
-import app.morphe.util.returnEarly
+import app.morphe.patches.shared.compat.AppCompatibilities
 import kotlin.random.Random
 
 @Suppress("unused")
-val getDeviceIdPatch = bytecodePatch(
+val getDeviceIdPatch = patch(
     name = "Spoof device ID",
     description = "Spoofs device ID to mitigate manual bans by developers.",
 ) {

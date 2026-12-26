@@ -6,9 +6,9 @@
 package app.morphe.patches.googlephotos.misc.gms
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 
-internal val deviceComplianceCheckPatch = bytecodePatch {
+internal val deviceComplianceCheckPatch = patch {
     execute {
         // GmsCore answering "not compliant" closes the app and opens UncertifiedDeviceActivity.
         // A disabled or failed check already returns a future of false, so do the same.

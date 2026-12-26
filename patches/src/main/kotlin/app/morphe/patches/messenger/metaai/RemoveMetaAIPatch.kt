@@ -4,16 +4,17 @@
  */
 package app.morphe.patches.messenger.metaai
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.messenger.misc.extension.sharedExtensionPatch
-import app.morphe.util.findMutableMethodOf
-import app.morphe.util.getReference
-import app.morphe.util.returnEarly
-import app.morphe.util.returnEarlyNull
+import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
@@ -35,7 +36,7 @@ private val META_AI_MENU_PLUGIN_IDS = setOf(
 )
 
 @Suppress("unused")
-val removeMetaAIPatch = bytecodePatch(
+val removeMetaAIPatch = patch(
     name = "Remove Meta AI",
     description = "Removes UI elements related to Meta AI."
 ) {
@@ -74,7 +75,7 @@ val removeMetaAIPatch = bytecodePatch(
 
         // Remove the Meta AI floating button ("AI FAB") from every surface it appears on
         // (Chats, Notifications, etc.) by forcing its component's render to return null.
-        AiFabComponentFingerprint.method.returnEarlyNull()
+        AiFabComponentFingerprint.method.returnEarly(null)
 
         // Hide the "Create an AI" and "Chat with AIs" menu items by forcing their
         // visibility gates to report the item as disabled. There is one gate per surface,

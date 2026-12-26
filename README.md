@@ -77,7 +77,6 @@
 | Messenger | `com.facebook.orca` | <ul><li>Disable typing indicator</li><li>Hide inbox ads</li><li>Hide inbox subtabs</li><li>Hide Facebook buttons</li><li>Remove Meta AI</li><li>Open links externally</li><li>Spoof package version</li></ul> |
 | Microsoft Lens | `com.microsoft.office.officelens` | <ul><li>Hide OneDrive migration</li></ul> |
 | Nothing X | `com.nothing.smartcenter` | <ul><li>Hide Ads</li></ul> |
-| NU.nl | `nl.sanomamedia.android.nu` | <ul><li>Hide Ads</li></ul> |
 | Peacock TV | `com.peacocktv.peacockandroid` | <ul><li>Hide Ads</li></ul> |
 | Photomath | `com.microblink.photomath` | <ul><li>Spoof device ID</li><li>Signature detection</li><li>Unlock Plus</li><li>Bookpoint</li><li>Hide update popup</li></ul> |
 | Pixiv | `jp.pxv.android` | <ul><li>Hide ads</li><li>Remove popular search time limit</li></ul> |

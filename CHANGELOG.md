@@ -1,3 +1,34 @@
+## [2.0.0-dev.1](https://github.com/RookieEnough/De-Vanced/compare/v1.8.0...v2.0.0-dev.1) (2026-12-26)
+
+### ⚠ BREAKING CHANGES
+
+* De-Vanced now uses Morphe Patcher 2.0, and releases are signed with a new key.
+
+### ✨ New Features
+
+* Update to Morphe Patcher 2.0 ([1de7bcd](https://github.com/RookieEnough/De-Vanced/commit/1de7bcdfb1365b059bc6c8e3c7f065a287153e61))
+* Update to Morphe Patcher 2.0 ([d0aa44d](https://github.com/RookieEnough/De-Vanced/commit/d0aa44de6113c0881e7d2680d36ce58ceb0071d7))
+* Use Morphe Patcher 2.0 and a new signing key ([9348163](https://github.com/RookieEnough/De-Vanced/commit/934816372e2cb6e1ac01231902f16a73f3f3c215))
+
+### 🐛 Bug Fixes
+
+* **Peacock TV - Hide ads:** Match the final method of 7.9.21 ([cd8d1bd](https://github.com/RookieEnough/De-Vanced/commit/cd8d1bd1d8feb56c8fd6016a6ec87ade5375892e))
+* Remove Angulus patch that no longer works with current app versions ([2c0e235](https://github.com/RookieEnough/De-Vanced/commit/2c0e235b833009b169f153a1ddca269a95205031))
+* Remove NU.nl patches that no longer work with current app versions ([ea6ccae](https://github.com/RookieEnough/De-Vanced/commit/ea6ccaee76a956ac6e4edccf6887ae7b016e4d46))
+
+## [1.9.0-dev.1](https://github.com/RookieEnough/De-Vanced/compare/v1.8.0...v1.9.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* Update to Morphe Patcher 2.0 ([1de7bcd](https://github.com/RookieEnough/De-Vanced/commit/1de7bcdfb1365b059bc6c8e3c7f065a287153e61))
+* Update to Morphe Patcher 2.0 ([d0aa44d](https://github.com/RookieEnough/De-Vanced/commit/d0aa44de6113c0881e7d2680d36ce58ceb0071d7))
+
+### 🐛 Bug Fixes
+
+* **Peacock TV - Hide ads:** Match the final method of 7.9.21 ([cd8d1bd](https://github.com/RookieEnough/De-Vanced/commit/cd8d1bd1d8feb56c8fd6016a6ec87ade5375892e))
+* Remove Angulus patch that no longer works with current app versions ([2c0e235](https://github.com/RookieEnough/De-Vanced/commit/2c0e235b833009b169f153a1ddca269a95205031))
+* Remove NU.nl patches that no longer work with current app versions ([ea6ccae](https://github.com/RookieEnough/De-Vanced/commit/ea6ccaee76a956ac6e4edccf6887ae7b016e4d46))
+
 ## [1.8.0](https://github.com/RookieEnough/De-Vanced/compare/v1.7.0...v1.8.0) (2026-12-25)
 
 ### ✨ New Features
