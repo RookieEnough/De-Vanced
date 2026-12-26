@@ -5,11 +5,11 @@
 package app.morphe.patches.disneyplus.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val skipAdsPatch = bytecodePatch(
+val skipAdsPatch = patch(
     name = "Skip ads",
     description = "Automatically skips ads.",
 ) {

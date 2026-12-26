@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.letterboxd.unlock.unlockAppIcons
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val unlockAppIconsPatch = bytecodePatch(
+val unlockAppIconsPatch = patch(
     name = "Unlock app icons",
 ) {
     compatibleWith(AppCompatibilities.LETTERBOXD)

@@ -6,15 +6,15 @@ package app.morphe.patches.all.misc.build
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.all.misc.transformation.transformInstructionsPatch
-import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val BUILD_CLASS_DESCRIPTOR = "Landroid/os/Build;"
 
-fun baseSpoofBuildInfoPatch(buildInfoSupplier: () -> BuildInfo) = bytecodePatch {
+fun baseSpoofBuildInfoPatch(buildInfoSupplier: () -> BuildInfo) = patch {
     // Lazy, so that patch options above are initialized before they are accessed.
     val replacements by lazy {
         with(buildInfoSupplier()) {

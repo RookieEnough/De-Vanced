@@ -1,11 +1,11 @@
 package app.morphe.patches.messenger.inbox
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val hideInboxStoriesNotesTrayPatch = bytecodePatch(
+val hideInboxStoriesNotesTrayPatch = patch(
     name = "Hide inbox stories and notes tray",
     description = "Hides the stories and notes horizontal tray at the top of the inbox.",
 ) {

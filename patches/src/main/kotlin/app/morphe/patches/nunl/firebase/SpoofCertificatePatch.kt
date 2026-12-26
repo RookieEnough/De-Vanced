@@ -4,16 +4,16 @@
  */
 package app.morphe.patches.nunl.firebase
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val SPOOFED_CERT_HASH = "eae41fc018df2731a9b6ae1ac327da44a288667b"
 
 @Suppress("unused")
-val spoofCertificatePatch = bytecodePatch(
+val spoofCertificatePatch = patch(
     name = "Spoof certificate",
     description = "Spoofs the X-Android-Cert header to allow push messages.",
 ) {

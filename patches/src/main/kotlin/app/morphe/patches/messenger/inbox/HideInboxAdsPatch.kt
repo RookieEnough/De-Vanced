@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.messenger.inbox
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val hideInboxAdsPatch = bytecodePatch(
+val hideInboxAdsPatch = patch(
     name = "Hide inbox ads",
     description = "Hides ads in inbox.",
 ) {

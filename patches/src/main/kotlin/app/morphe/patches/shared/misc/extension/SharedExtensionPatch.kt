@@ -6,9 +6,9 @@ package app.morphe.patches.shared.misc.extension
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.BytecodePatchContext
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.Method
 import java.net.URLDecoder
 import java.util.jar.JarFile
@@ -24,7 +24,7 @@ fun sharedExtensionPatch(
     extensionName: String,
     isGmsCorePatch: Boolean,
     vararg hooks: ExtensionHook,
-) = bytecodePatch {
+) = patch {
     dependsOn(sharedExtensionPatch(isGmsCorePatch, *hooks))
 
     extendWith("extensions/$extensionName.mpe")
@@ -39,7 +39,7 @@ fun sharedExtensionPatch(
 fun sharedExtensionPatch(
     isGmsCorePatch: Boolean,
     vararg hooks: ExtensionHook,
-) = bytecodePatch {
+) = patch {
     val extensionName = if (isGmsCorePatch) "shared-gmscore" else "shared"
     extendWith("extensions/$extensionName.mpe")
 
@@ -95,14 +95,13 @@ fun sharedExtensionPatch(
  */
 open class ExtensionHook(
     internal val fingerprint: Fingerprint,
-    private val insertIndexResolver: BytecodePatchContext.(Method) -> Int = { 0 },
-    private val contextRegisterResolver: BytecodePatchContext.(Method) -> String = { "p0" },
+    private val insertIndexResolver: (Method) -> Int = { 0 },
+    private val contextRegisterResolver: (Method) -> String = { "p0" },
 ) {
-    context(patchContext: BytecodePatchContext)
     operator fun invoke(extensionClassDescriptor: String) {
         fingerprint.method.apply {
-            val insertIndex = patchContext.insertIndexResolver(this)
-            val contextRegister = patchContext.contextRegisterResolver(this)
+            val insertIndex = insertIndexResolver(this)
+            val contextRegister = contextRegisterResolver(this)
 
             addInstruction(
                 insertIndex,

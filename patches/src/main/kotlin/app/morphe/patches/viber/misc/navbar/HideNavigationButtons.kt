@@ -4,13 +4,13 @@
  */
 package app.morphe.patches.viber.misc.navbar
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val hideNavigationButtonsPatch = bytecodePatch(
+val hideNavigationButtonsPatch = patch(
     name = "Hide navigation buttons",
     description = "Permanently hides navigation bar buttons, such as Explore and Marketplace.",
     default = false,

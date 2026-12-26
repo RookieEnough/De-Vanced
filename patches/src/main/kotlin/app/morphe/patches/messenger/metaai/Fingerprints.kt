@@ -6,6 +6,8 @@ package app.morphe.patches.messenger.metaai
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.OpcodesFilter
+import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object GetMobileConfigBoolFingerprint : Fingerprint(
@@ -18,7 +20,10 @@ internal object GetMobileConfigBoolFingerprint : Fingerprint(
 )
 
 internal object MetaAIKillSwitchCheckFingerprint : Fingerprint(
-    strings = listOf("SearchAiagentImplementationsKillSwitch"),
+    strings = listOf(
+        // The string is the full class name, and the package differs.
+        string("SearchAiagentImplementationsKillSwitch", StringComparisonType.ENDS_WITH),
+    ),
     filters = OpcodesFilter.opcodesToFilters(Opcode.CONST_WIDE),
 )
 

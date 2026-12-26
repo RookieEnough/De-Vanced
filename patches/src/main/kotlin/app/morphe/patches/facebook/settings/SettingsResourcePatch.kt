@@ -5,18 +5,20 @@
 
 package app.morphe.patches.facebook.settings
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import org.w3c.dom.Element
 
 private const val DEVANCED_SETTINGS_GEAR_DRAWABLE =
     "devanced_settings_gear"
 
-val facebookSettingsResourcePatch = resourcePatch(
+val facebookSettingsResourcePatch = patch(
     description = "Adds the De-Vanced settings activity to Facebook.",
 ) {
     finalize {
         val settingsGearDrawable =
-            this@finalize["res/drawable/$DEVANCED_SETTINGS_GEAR_DRAWABLE.xml"]
+            resourceFile("res/drawable/$DEVANCED_SETTINGS_GEAR_DRAWABLE.xml", copy = false)
         settingsGearDrawable.parentFile?.mkdirs()
         settingsGearDrawable.writeText(
             """

@@ -4,15 +4,17 @@
  */
 package app.morphe.patches.googlerecorder.restrictions
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.util.findMutableMethodOf
-import app.morphe.util.getReference
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.indexOfFirstInstruction
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -38,7 +40,7 @@ private fun classHierarchyExtendsAndroidApplication(
 }
 
 @Suppress("unused")
-val removeDeviceRestrictionsPatch = bytecodePatch(
+val removeDeviceRestrictionsPatch = patch(
     name = "Remove device restrictions",
     description = "Removes restrictions from using the app on any device. Requires mounting patched app over original.",
 ) {
@@ -72,7 +74,7 @@ val removeDeviceRestrictionsPatch = bytecodePatch(
 }
 
 /** When [ApplicationOnCreateFingerprint] fails, find Application.onCreate that loads the Pixel feature string. */
-private fun app.morphe.patcher.patch.BytecodePatchContext.findApplicationOnCreateWithPixelGate(): MutableMethod? {
+private fun findApplicationOnCreateWithPixelGate(): MutableMethod? {
     val classByType = buildMap {
         classDefForEach { classDef -> put(classDef.type, classDef) }
     }

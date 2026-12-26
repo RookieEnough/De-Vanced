@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.microsoft.officelens.misc.onedrive
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val hideOneDriveMigrationPatch = bytecodePatch(
+val hideOneDriveMigrationPatch = patch(
     name = "Hide OneDrive migration",
     description = "Hides the OneDrive migration prompt when opening Microsoft Office Lens.",
 ) {

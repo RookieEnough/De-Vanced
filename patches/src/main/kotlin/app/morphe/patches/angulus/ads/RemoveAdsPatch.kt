@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.angulus.ads
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val hideAdsPatch = bytecodePatch("Hide ads") {
+val hideAdsPatch = patch("Hide ads") {
     compatibleWith(AppCompatibilities.ANGULUS)
 
     execute {

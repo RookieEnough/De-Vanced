@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.strava.quickedit
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val disableQuickEditPatch = bytecodePatch(
+val disableQuickEditPatch = patch(
     name = "Disable Quick Edit",
     description = "Prevents the Quick Edit prompt from popping up.",
 ) {

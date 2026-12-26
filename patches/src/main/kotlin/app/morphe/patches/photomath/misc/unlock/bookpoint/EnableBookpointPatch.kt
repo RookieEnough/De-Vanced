@@ -5,10 +5,10 @@
 package app.morphe.patches.photomath.misc.unlock.bookpoint
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
-val enableBookpointPatch = bytecodePatch(
+val enableBookpointPatch = patch(
     description = "Enables textbook access",
 ) {
 

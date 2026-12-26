@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.strava.subscription
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val unlockSubscriptionPatch = bytecodePatch(
+val unlockSubscriptionPatch = patch(
     name = "Unlock subscription features",
     description = "Unlocks \"Routes\", \"Matched Runs\" and \"Segment Efforts\".",
 ) {

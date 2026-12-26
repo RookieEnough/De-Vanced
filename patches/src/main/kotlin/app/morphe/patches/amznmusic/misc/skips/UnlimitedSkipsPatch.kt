@@ -6,7 +6,7 @@ package app.morphe.patches.amznmusic.misc.skips
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 private const val UNLIMITED_SKIPS_RULES_CLASS =
@@ -18,7 +18,7 @@ internal object StationUnlimitedSkipsGetRuleFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val unlimitedSkipsPatch = bytecodePatch(
+val unlimitedSkipsPatch = patch(
     name = "Unlimited track skipping",
     description = "Unlocks the ability to skip tracks without restriction.",
 ) {

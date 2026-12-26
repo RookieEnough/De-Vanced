@@ -7,14 +7,15 @@ package app.morphe.patches.amznmusic.ads
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField
-import app.morphe.util.getReference
-import app.morphe.util.registersUsed
-import app.morphe.util.indexOfFirstInstructionOrThrow
-import app.morphe.util.removeFlags
+import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.removeFlags
 import app.morphe.patches.amznmusic.misc.extension.sharedExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -30,7 +31,7 @@ internal object AmplifyClientGetNextTracksFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val skipAdsPatch = bytecodePatch(
+val skipAdsPatch = patch(
     name = "Skip ads",
     description = "Skip ads between the tracks.",
 ) {

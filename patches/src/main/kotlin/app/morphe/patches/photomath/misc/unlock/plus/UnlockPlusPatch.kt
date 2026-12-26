@@ -4,14 +4,14 @@
  */
 package app.morphe.patches.photomath.misc.unlock.plus
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.photomath.detection.signature.signatureDetectionPatch
 import app.morphe.patches.photomath.misc.unlock.bookpoint.enableBookpointPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val unlockPlusPatch = bytecodePatch(
+val unlockPlusPatch = patch(
     name = "Unlock plus",
 ) {
     dependsOn(signatureDetectionPatch, enableBookpointPatch)

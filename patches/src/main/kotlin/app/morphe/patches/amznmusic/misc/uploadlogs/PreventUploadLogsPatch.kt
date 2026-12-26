@@ -5,9 +5,9 @@
 package app.morphe.patches.amznmusic.misc.uploadlogs
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.util.returnEarly
 
 private const val PENDING_CRASH_LOGS_CLASS = "Lcom/amazon/mp3/det/PendingCrashLogs;"
 
@@ -26,7 +26,7 @@ internal object UploadPendingCrashLogsIfRequiredFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val preventUploadLogsPatch = bytecodePatch(
+val preventUploadLogsPatch = patch(
     name = "Prevent log upload",
     description = "Avoid uploading logs when the application crashes.",
 ) {

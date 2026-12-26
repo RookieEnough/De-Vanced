@@ -8,11 +8,13 @@ package app.morphe.patches.facebook.misc
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
 import app.morphe.patches.facebook.shared.Constants
-import app.morphe.util.findMutableMethodOf
+import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -73,7 +75,7 @@ private fun MutableMethod.rerouteHaptics(): Int {
 }
 
 @Suppress("unused")
-val optimizeFacebookPatch = bytecodePatch(
+val optimizeFacebookPatch = patch(
     name = "Optimize Facebook",
     description = "Suppresses explicit GC stalls, trims extension caches under memory pressure, and reduces render-time reflection.",
 ) {

@@ -5,12 +5,13 @@
 
 package app.morphe.patches.facebook.misc
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
 import app.morphe.patches.facebook.shared.Constants
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
-import app.morphe.util.findMutableMethodOf
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -28,7 +29,7 @@ private val extensionPatch = sharedExtensionPatch("facebook", false)
  * established De-Vanced signer.
  */
 @Suppress("unused")
-val signatureCompatibilityPatch = bytecodePatch(
+val signatureCompatibilityPatch = patch(
     name = "Facebook signature compatibility",
     description = "Keeps Facebook first-party navigation working after signing with the established De-Vanced key.",
 ) {
