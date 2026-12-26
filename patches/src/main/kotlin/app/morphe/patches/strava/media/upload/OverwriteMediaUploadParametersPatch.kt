@@ -4,14 +4,15 @@
  */
 package app.morphe.patches.strava.media.upload
 
-import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.longOption
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val overwriteMediaUploadParametersPatch = bytecodePatch(
+val overwriteMediaUploadParametersPatch = patch(
     name = "Overwrite media upload parameters",
     description = "Overwrites the compression, resize and trim media (images and videos) parameters returned by Strava's server before upload.",
 ) {

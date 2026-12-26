@@ -4,14 +4,14 @@
  */
 package app.morphe.patches.messenger.inbox
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
-val hideInboxSubtabsPatch = bytecodePatch(
+val hideInboxSubtabsPatch = patch(
     name = "Hide inbox subtabs",
     description = "Hides Home and Channels tabs between active now tray and chats.",
 ) {

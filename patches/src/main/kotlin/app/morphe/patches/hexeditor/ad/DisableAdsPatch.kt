@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.hexeditor.ad
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val disableAdsPatch = bytecodePatch("Disable ads") {
+val disableAdsPatch = patch("Disable ads") {
     compatibleWith(AppCompatibilities.HEX_EDITOR)
 
     execute {

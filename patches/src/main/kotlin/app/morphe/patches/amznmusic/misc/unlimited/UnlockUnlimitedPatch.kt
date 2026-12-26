@@ -7,11 +7,11 @@ package app.morphe.patches.amznmusic.misc.unlimited
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.amznmusic.misc.extension.sharedExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.util.registersUsed
-import app.morphe.util.getReference
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -24,7 +24,7 @@ internal object UserConstructorFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val unlockUnlimitedPatch = bytecodePatch(
+val unlockUnlimitedPatch = patch(
     name = "Unlock Unlimited",
     description = "Unlock Music Unlimited features.",
 ) {

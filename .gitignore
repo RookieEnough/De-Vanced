@@ -27,6 +27,9 @@ misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
+# Private key that signs the patches file
+morphe-signing.key
+
 # Keystore files
 *.jks
 *.keystore

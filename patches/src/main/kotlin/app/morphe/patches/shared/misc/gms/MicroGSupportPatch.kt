@@ -8,22 +8,22 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.BytecodePatchBuilder
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.ResourcePatchBuilder
-import app.morphe.patcher.patch.ResourcePatchContext
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.PatchDefinition
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.getAllClassesWithStrings
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.util.findMutableMethodOf
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.packagename.cloneAppPatch
 import app.morphe.patches.all.misc.packagename.setOrGetFallbackPackageName
 import app.morphe.patches.shared.misc.gms.Constants.ACTIONS
 import app.morphe.patches.shared.misc.gms.Constants.AUTHORITIES
 import app.morphe.patches.shared.misc.gms.Constants.PERMISSIONS
 import app.morphe.util.asSequence
-import app.morphe.util.findMutableMethodOf
-import app.morphe.util.getReference
-import app.morphe.util.returnEarly
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -60,11 +60,11 @@ fun microGSupportPatch(
     primeMethodFingerprint: Fingerprint? = null,
     earlyReturnFingerprints: Set<Fingerprint> = setOf(),
     mainActivityOnCreateFingerprint: Fingerprint,
-    extensionPatch: Patch<*>,
-    microGSupportResourcePatchFactory: (MutableMap<String, String>) -> Patch<*>,
-    executeBlock: BytecodePatchContext.() -> Unit = {},
-    block: BytecodePatchBuilder.() -> Unit = {},
-) = bytecodePatch(
+    extensionPatch: Patch,
+    microGSupportResourcePatchFactory: (MutableMap<String, String>) -> Patch,
+    executeBlock: () -> Unit = {},
+    block: PatchDefinition.() -> Unit = {},
+) = patch(
     name = "MicroG support",
     description = "Allows the app to work without root by using a different package name when patched " +
         "using a GmsCore instead of Google Play Services.",
@@ -519,9 +519,9 @@ fun microGSupportResourcePatch(
     toPackageName: String,
     spoofedPackageSignature: String,
     appPermissionReplacements: MutableMap<String, String>,
-    executeBlock: ResourcePatchContext.() -> Unit = {},
-    block: ResourcePatchBuilder.() -> Unit = {},
-) = resourcePatch {
+    executeBlock: () -> Unit = {},
+    block: PatchDefinition.() -> Unit = {},
+) = patch {
     dependsOn(
         cloneAppPatch
     )
@@ -580,7 +580,7 @@ fun microGSupportResourcePatch(
                 "</queries>" to "<package android:name=\"$GMS_CORE_VENDOR_GROUP_ID.android.gms\"/></queries>",
             )
 
-            val manifest = get("AndroidManifest.xml")
+            val manifest = resourceFile("AndroidManifest.xml")
             manifest.writeText(
                 transformations.entries.fold(manifest.readText()) { acc, (from, to) ->
                     acc.replace(

@@ -5,11 +5,11 @@
 package app.morphe.patches.amazon
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val deepLinkingPatch = bytecodePatch(
+val deepLinkingPatch = patch(
     name = "Always allow deep-linking",
     description = "Open Amazon links, even if the app is not set to handle Amazon links.",
 ) {

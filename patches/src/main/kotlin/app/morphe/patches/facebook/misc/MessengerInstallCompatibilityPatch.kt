@@ -5,8 +5,9 @@
 
 package app.morphe.patches.facebook.misc
 
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.facebook.shared.Constants
-import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
 private val messengerPermissions = mapOf(
@@ -25,7 +26,7 @@ private val messengerPermissions = mapOf(
  * leaving the original names free for Messenger.
  */
 @Suppress("unused")
-val messengerInstallCompatibilityPatch = resourcePatch(
+val messengerInstallCompatibilityPatch = patch(
     name = "Messenger install compatibility",
     description = "Namespaces Facebook's shared signature permissions so official Messenger installs beside a re-signed Facebook build.",
 ) {

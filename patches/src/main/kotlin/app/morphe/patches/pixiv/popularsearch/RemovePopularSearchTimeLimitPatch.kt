@@ -9,7 +9,8 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -17,7 +18,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction22c
 
 @Suppress("unused")
-val removePopularSearchTimeLimitPatch = bytecodePatch(
+val removePopularSearchTimeLimitPatch = patch(
     name = "Remove popular search time limit",
     description = "Removes the 7-day trial countdown on popular search results so the free " +
         "popular-search preview (30 works) never expires.",

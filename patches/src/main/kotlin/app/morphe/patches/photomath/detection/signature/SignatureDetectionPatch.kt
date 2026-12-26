@@ -6,11 +6,11 @@ package app.morphe.patches.photomath.detection.signature
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
-val signatureDetectionPatch = bytecodePatch(
+val signatureDetectionPatch = patch(
     description = "Disables detection of incorrect signature.",
 ) {
 

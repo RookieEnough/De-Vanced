@@ -5,16 +5,18 @@
 package app.morphe.patches.strava.route.export
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.strava.misc.extension.sharedExtensionPatch
-import app.morphe.util.findMutableMethodOf
 import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/morphe/extension/strava/AddRouteExportPatch;"
 
 @Suppress("unused")
-val addRouteExportPatch = bytecodePatch(
+val addRouteExportPatch = patch(
     name = "Add route export",
     description = "Allows exporting and downloading Strava routes as GPX or TCX files directly from the app.",
 ) {

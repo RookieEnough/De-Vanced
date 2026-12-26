@@ -1,7 +1,8 @@
 package app.morphe.patches.microsoft.officelens.misc.onedrive
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.resourcePatch
 import java.io.RandomAccessFile
 
 private const val PLAT_LIBRARY_PATH = "lib/arm64-v8a/libplat.so"
@@ -33,7 +34,7 @@ private fun ByteArray.indexesOf(pattern: ByteArray): List<Int> = buildList {
  * telemetry and timer callbacks to dereference null. Neutralize only that store.
  */
 @Suppress("unused")
-val preventNativeJvmInvalidationPatch = resourcePatch(
+val preventNativeJvmInvalidationPatch = patch(
     name = "Prevent native JVM invalidation",
     description = "Prevents Microsoft Lens's native signature check from clearing the " +
         "JavaVM pointer and causing delayed crashes after the APK is re-signed.",
@@ -41,7 +42,7 @@ val preventNativeJvmInvalidationPatch = resourcePatch(
     compatibleWith(AppCompatibilities.MICROSOFT_LENS)
 
     execute {
-        RandomAccessFile(get(PLAT_LIBRARY_PATH), "rw").use { libplat ->
+        RandomAccessFile(resourceFile(PLAT_LIBRARY_PATH), "rw").use { libplat ->
             val contents = ByteArray(libplat.length().toInt())
             libplat.seek(0)
             libplat.readFully(contents)

@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.irplus.ad
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val removeAdsPatch = bytecodePatch("Remove ads") {
+val removeAdsPatch = patch("Remove ads") {
     compatibleWith(AppCompatibilities.IRPLUS)
 
     execute {

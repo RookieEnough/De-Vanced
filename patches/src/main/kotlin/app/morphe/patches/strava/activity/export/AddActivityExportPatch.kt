@@ -7,7 +7,7 @@ package app.morphe.patches.strava.activity.export
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.strava.misc.extension.sharedExtensionPatch
@@ -15,7 +15,7 @@ import app.morphe.patches.strava.misc.extension.sharedExtensionPatch
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/morphe/extension/strava/AddActivityExportPatch;"
 
 @Suppress("unused")
-val addActivityExportPatch = bytecodePatch(
+val addActivityExportPatch = patch(
     name = "Add activity export",
     description = "Adds an \"Export GPX\" item to the activity overflow menu, which saves the " +
         "activity's GPS track as a GPX file in Downloads/Strava.",

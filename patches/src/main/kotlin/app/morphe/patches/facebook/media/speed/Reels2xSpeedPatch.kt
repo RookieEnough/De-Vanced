@@ -7,9 +7,8 @@ package app.morphe.patches.facebook.media.speed
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.facebook.shared.Constants
-import app.morphe.patches.facebook.shared.FacebookTargets
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -26,7 +25,7 @@ private const val ON_PLAYER_READ =
     "$SPEED_CONTROLLER->onPlayerRead(Ljava/lang/Object;)V"
 
 @Suppress("unused")
-val reels2xSpeedPatch = bytecodePatch(
+val reels2xSpeedPatch = patch(
     name = "Reels 2x speed",
     description = "Adds hold-to-speed and slide-to-lock gestures for Shorts.",
     default = true,
@@ -35,8 +34,6 @@ val reels2xSpeedPatch = bytecodePatch(
     dependsOn(extensionPatch)
 
     execute {
-        if (packageMetadata.versionName != FacebookTargets.V580) return@execute
-
         val setter = ReelsPlaybackSpeedSetterFingerprint.method
         setter.addInstructions(
             0,

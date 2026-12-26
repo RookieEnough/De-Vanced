@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.peacocktv
 
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarlyNull
+import app.morphe.patcher.util.returnEarly
 
 @Suppress("unused")
-val hideAdsPatch = bytecodePatch(
+val hideAdsPatch = patch(
     name = "Hide ads",
     description = "Hides all video ads.",
 ) {
@@ -17,6 +17,6 @@ val hideAdsPatch = bytecodePatch(
 
     execute {
         // Target method returns Object; return null to abort service construction.
-        MediaTailerAdServiceMethodFingerprint.method.returnEarlyNull()
+        MediaTailerAdServiceMethodFingerprint.method.returnEarly(null)
     }
 }

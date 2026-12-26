@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.gmxmail.freephone
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val forceEnableFreePhonePatch = bytecodePatch(
+val forceEnableFreePhonePatch = patch(
     name = "Force enable FreePhone",
     description = "Enables the FreePhone menu in the navigation drawer even on devices that do not support eSIM.",
 ) {

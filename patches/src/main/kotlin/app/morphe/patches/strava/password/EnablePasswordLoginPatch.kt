@@ -4,13 +4,13 @@
  */
 package app.morphe.patches.strava.password
 
-import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val enablePasswordLoginPatch = bytecodePatch(
+val enablePasswordLoginPatch = patch(
     name = "Enable password login",
     description = "Re-enables password login after having used an OTP code.",
 ) {

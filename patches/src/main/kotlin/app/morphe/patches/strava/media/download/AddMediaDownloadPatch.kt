@@ -9,14 +9,15 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patcher.util.writeRegister
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.strava.misc.extension.sharedExtensionPatch
-import app.morphe.util.getReference
-import app.morphe.util.writeRegister
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22c
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -27,7 +28,7 @@ private const val MEDIA_CLASS_DESCRIPTOR = "Lcom/strava/photos/data/Media;"
 private const val MEDIA_DOWNLOAD_CLASS_DESCRIPTOR = "Lapp/morphe/extension/strava/AddMediaDownloadPatch;"
 
 @Suppress("unused")
-val addMediaDownloadPatch = bytecodePatch(
+val addMediaDownloadPatch = patch(
     name = "Add media download",
     description = "Extends the full-screen media viewer menu with items to copy or open their URLs or download them directly.",
 ) {

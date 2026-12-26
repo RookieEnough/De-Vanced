@@ -7,10 +7,10 @@ package app.morphe.patches.facebook.pip
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.facebook.shared.Constants
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
-import app.morphe.util.getFreeRegisterProvider
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -21,7 +21,7 @@ private const val CONTROLLER =
     "Lapp/morphe/extension/facebook/media/VideoPictureInPictureController;"
 
 @Suppress("unused")
-val pictureInPicturePatch = bytecodePatch(
+val pictureInPicturePatch = patch(
     name = "Picture-in-picture",
     description = "Extends Facebook picture-in-picture to every supported video surface.",
 ) {

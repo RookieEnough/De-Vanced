@@ -7,12 +7,13 @@ package app.morphe.patches.all.misc.packagename
 import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.OptionException
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.util.asSequence
 import app.morphe.util.getNode
-import org.w3c.dom.Element
 import java.util.logging.Logger
+import org.w3c.dom.Element
 
 lateinit var packageNameOption: Option<String>
 
@@ -34,7 +35,7 @@ fun setOrGetFallbackPackageName(fallbackPackageName: String): String {
     }
 }
 
-val cloneAppPatch = resourcePatch(
+val cloneAppPatch = patch(
     name = "Clone app",
     description = "Changes the app package name to allow installing the same app multiple times. " +
             "By default \".morphe\" is appended to the package name. Each cloned install must " +

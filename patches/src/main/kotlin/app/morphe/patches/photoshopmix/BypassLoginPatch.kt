@@ -4,12 +4,12 @@
  */
 package app.morphe.patches.photoshopmix
 
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
 
 @Suppress("unused")
-val bypassLoginPatch = bytecodePatch(
+val bypassLoginPatch = patch(
     name = "Bypass login",
     description = "Allows the use of the app after its discontinuation.",
 ) {

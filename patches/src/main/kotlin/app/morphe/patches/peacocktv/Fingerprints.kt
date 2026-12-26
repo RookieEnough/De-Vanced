@@ -8,7 +8,7 @@ import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 
 internal object MediaTailerAdServiceMethodFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Ljava/lang/Object;",
     strings = listOf("Could not build MT Advertising service"),
 )

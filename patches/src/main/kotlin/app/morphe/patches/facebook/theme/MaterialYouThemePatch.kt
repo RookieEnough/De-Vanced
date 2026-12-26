@@ -11,11 +11,13 @@ package app.morphe.patches.facebook.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefByOrNull
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.facebook.shared.Constants
-import app.morphe.patches.facebook.shared.FacebookTargets
 import app.morphe.patches.shared.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -163,21 +165,17 @@ private fun recolourNightColours(night: Document, nightV31: Document): Int {
 private const val NIGHT_COLORS = "res/values-night/colors.xml"
 private const val NIGHT_V31_COLORS = "res/values-night-v31/colors.xml"
 
-private val materialYouResourcePatch = resourcePatch(
+private val materialYouResourcePatch = patch(
     description = "Maps Facebook dark-theme resources to the phone wallpaper palette.",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 
     finalize {
-        if (packageMetadata.versionName != FacebookTargets.V580) {
-            return@finalize
-        }
-
-        val night = this@finalize[NIGHT_COLORS]
+        val night = resourceFile(NIGHT_COLORS)
         check(night.exists()) {
             "Facebook has no night colours, so text would keep its grey"
         }
-        val dynamic = this@finalize[NIGHT_V31_COLORS]
+        val dynamic = resourceFile(NIGHT_V31_COLORS)
         if (!dynamic.exists()) {
             dynamic.parentFile.mkdirs()
             dynamic.writeText(
@@ -225,7 +223,7 @@ private fun MutableMethod.readSurfaceFields(): Int {
 }
 
 @Suppress("unused")
-val materialYouThemePatch = bytecodePatch(
+val materialYouThemePatch = patch(
     name = "Material You theme",
     description = "Tints Facebook's dark theme with the phone's wallpaper palette.",
 ) {
@@ -233,10 +231,6 @@ val materialYouThemePatch = bytecodePatch(
     dependsOn(extensionPatch, amoledThemePatch, materialYouResourcePatch)
 
     execute {
-        if (packageMetadata.versionName != FacebookTargets.V580) {
-            return@execute
-        }
-
         val owners = mutableSetOf<String>()
         classDefForEach { classDef ->
             if (classDef.type.startsWith(EXTENSION_PACKAGE)) {

@@ -5,14 +5,15 @@
 package app.morphe.patches.amznmusic.misc.permissions
 
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.asSequence
 import app.morphe.util.getNode
-import app.morphe.patches.shared.compat.AppCompatibilities
 import org.w3c.dom.Element
 
 @Suppress("unused")
-val renameSharedPermissionsPatch = resourcePatch(
+val renameSharedPermissionsPatch = patch(
     name = "Rename shared permissions",
     description = "Rename certain permissions shared across Amazon apps. " +
             "Applying this patch can fix installation errors, but can also break features in certain apps."
