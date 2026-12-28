@@ -72,14 +72,39 @@ private fun bypassPhenotypeFlagSystemCheck() {
 private fun bypassFontProviderCertCheck() {
     val method = FontProviderCertCheckFingerprint.methodOrNull ?: return
     val instructions = method.instructions.toList()
+    var patched = false
     for (index in 0 until instructions.size - 1) {
         val insn = instructions[index]
-        if (insn.opcode != Opcode.INVOKE_STATIC) continue
+        if (insn.opcode != Opcode.INVOKE_STATIC ||
+            instructions[index + 1].opcode != Opcode.MOVE_RESULT
+        ) {
+            continue
+        }
         val ref = insn.getReference<MethodReference>() ?: continue
-        if (ref.definingClass == method.definingClass &&
+        val isHelperCall = ref.definingClass == method.definingClass &&
             ref.returnType == "Z" &&
-            ref.parameterTypes == listOf("Ljava/util/List;", "Ljava/util/List;") &&
-            instructions[index + 1].opcode == Opcode.MOVE_RESULT
+            ref.parameterTypes == listOf("Ljava/util/List;", "Ljava/util/List;")
+        if (isHelperCall) {
+            val register = (instructions[index + 1] as OneRegisterInstruction).registerA
+            method.replaceInstruction(index + 1, "const/16 v$register, 0x1")
+            patched = true
+        }
+    }
+    if (patched) return
+
+    // Older builds (e.g. 7.92.0) inline equalsByteArrayList into getProvider, leaving Arrays.equals([B, [B).
+    for (index in 0 until instructions.size - 1) {
+        val insn = instructions[index]
+        if (insn.opcode != Opcode.INVOKE_STATIC ||
+            instructions[index + 1].opcode != Opcode.MOVE_RESULT
+        ) {
+            continue
+        }
+        val ref = insn.getReference<MethodReference>() ?: continue
+        if (ref.definingClass == "Ljava/util/Arrays;" &&
+            ref.name == "equals" &&
+            ref.returnType == "Z" &&
+            ref.parameterTypes == listOf("[B", "[B")
         ) {
             val register = (instructions[index + 1] as OneRegisterInstruction).registerA
             method.replaceInstruction(index + 1, "const/16 v$register, 0x1")
