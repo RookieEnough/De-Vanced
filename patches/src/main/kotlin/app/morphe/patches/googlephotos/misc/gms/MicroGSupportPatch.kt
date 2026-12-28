@@ -8,7 +8,6 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.googlephotos.misc.extension.sharedExtensionPatch
 import app.morphe.patches.googlephotos.misc.gms.Constants.MORPHE_PHOTOS_PACKAGE_NAME
 import app.morphe.patches.googlephotos.misc.gms.Constants.PHOTOS_PACKAGE_NAME
-import app.morphe.patches.googlephotos.misc.login.selectedAccountPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.gms.microGSupportPatch
 
@@ -25,7 +24,7 @@ val microGSupportPatch = microGSupportPatch(
         IsGooglePlayServicesAvailableFingerprint.methodOrNull?.returnEarly(0)
     },
 ) {
-    dependsOn(selectedAccountPatch, deviceComplianceCheckPatch)
+    dependsOn(deviceComplianceCheckPatch)
     compatibleWith(AppCompatibilities.GOOGLE_PHOTOS)
 }
 
