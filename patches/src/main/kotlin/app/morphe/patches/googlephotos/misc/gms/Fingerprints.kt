@@ -72,3 +72,24 @@ internal object IpProtectionCheckFingerprint : Fingerprint(
         )
     )
 )
+
+internal object PhenotypeFlagGetFingerprint : Fingerprint(
+    strings = listOf(
+        "Must call PhenotypeFlagInitializer.maybeInit() first",
+    ),
+)
+
+internal object FontProviderCertCheckFingerprint : Fingerprint(
+    strings = listOf(
+        "FontProvider.getProvider",
+        "Found content provider ",
+        "No package found for authority: ",
+    ),
+)
+
+internal object MddAddFileGroupOwnerCheckFingerprint : Fingerprint(
+    strings = listOf(
+        "MobileDataDownload",
+        "%s: Added group = '%s' with wrong owner package: '%s' v.s. '%s' ",
+    ),
+)
