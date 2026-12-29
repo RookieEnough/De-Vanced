@@ -1,4 +1,7 @@
-/*
+/**
+ * Copyright 2026 De-Vanced
+ * https://github.com/RookieEnough/De-Vanced/pull/211
+ *
  * Forked from:
  * https://gitlab.com/ReVanced/revanced-patches/-/blob/main/patches/src/main/kotlin/app/revanced/patches/shared/misc/gms/GmsCoreSupportPatch.kt
  */
@@ -122,6 +125,7 @@ fun microGSupportPatch(
 
             // No vendor prefix for whatever reason...
             "subscribedfeeds" -> "$GMS_CORE_VENDOR_GROUP_ID.subscribedfeeds"
+            "com.google.android.libraries.photos.api.mars" -> "$GMS_CORE_VENDOR_GROUP_ID.android.apps.photos.api.mars"
             else -> null
         }
 
@@ -144,6 +148,11 @@ fun microGSupportPatch(
                 if (str.startsWith(subFeedsUriPrefix)) {
                     return str.replace(subFeedsUriPrefix, "content://$GMS_CORE_VENDOR_GROUP_ID.subscribedfeeds")
                 }
+
+                val marsUriPrefix = "content://com.google.android.libraries.photos.api.mars"
+                if (str.startsWith(marsUriPrefix)) {
+                    return str.replace(marsUriPrefix, "content://$GMS_CORE_VENDOR_GROUP_ID.android.apps.photos.api.mars")
+                }
             }
 
             return null
@@ -152,9 +161,11 @@ fun microGSupportPatch(
         fun appPermissionTransform(string: String): String? = appPermissionReplacements[string]
 
         fun packageNameTransform(fromPackageName: String, toPackageName: String): (String) -> String? = { string ->
-            when (string) {
-                "$fromPackageName.SuggestionProvider",
-                "$fromPackageName.fileprovider",
+            when {
+                string == "$fromPackageName.SuggestionProvider" ||
+                    string == "$fromPackageName.fileprovider" ||
+                    string == "$fromPackageName.mars.contentprovider.local_locked_media" ||
+                    string.startsWith("content://$fromPackageName.mars.contentprovider.local_locked_media")
                     -> string.replace(fromPackageName, toPackageName)
 
                 else -> null
