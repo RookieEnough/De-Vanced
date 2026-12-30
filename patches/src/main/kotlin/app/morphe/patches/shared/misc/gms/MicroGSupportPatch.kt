@@ -1,4 +1,7 @@
-/*
+/**
+ * Copyright 2026 De-Vanced
+ * https://github.com/RookieEnough/De-Vanced/pull/211
+ *
  * Forked from:
  * https://gitlab.com/ReVanced/revanced-patches/-/blob/main/patches/src/main/kotlin/app/revanced/patches/shared/misc/gms/GmsCoreSupportPatch.kt
  */
@@ -40,6 +43,12 @@ internal const val EXTENSION_CLASS_DESCRIPTOR =
  * Package name prefix of Morphe MicroG 8.0 and later. Older versions use "app.revanced".
  */
 internal const val GMS_CORE_VENDOR_GROUP_ID = "app.morphe"
+
+/**
+ * Authority of the Google Photos Locked Folder provider.
+ * Unlike the other providers of the app, it does not start with the package name.
+ */
+private const val PHOTOS_LOCKED_FOLDER_AUTHORITY = "com.google.android.libraries.photos.api.mars"
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
@@ -117,32 +126,20 @@ fun microGSupportPatch(
             "com.google.android.gms",
             in PERMISSIONS,
             in ACTIONS,
-            in AUTHORITIES,
                 -> referencedString.replace("com.google", GMS_CORE_VENDOR_GROUP_ID)
 
-            // No vendor prefix for whatever reason...
-            "subscribedfeeds" -> "$GMS_CORE_VENDOR_GROUP_ID.subscribedfeeds"
-            else -> null
+            else -> AUTHORITIES[referencedString]
         }
 
         fun contentUrisTransform(str: String): String? {
             // only when content:// uri
             if (str.startsWith("content://")) {
                 // check if matches any authority
-                for (authority in AUTHORITIES) {
+                for ((authority, newAuthority) in AUTHORITIES) {
                     val uriPrefix = "content://$authority"
                     if (str.startsWith(uriPrefix)) {
-                        return str.replace(
-                            uriPrefix,
-                            "content://${authority.replace("com.google", GMS_CORE_VENDOR_GROUP_ID)}",
-                        )
+                        return str.replace(uriPrefix, "content://$newAuthority")
                     }
-                }
-
-                // gms also has a 'subscribedfeeds' authority, check for that one too
-                val subFeedsUriPrefix = "content://subscribedfeeds"
-                if (str.startsWith(subFeedsUriPrefix)) {
-                    return str.replace(subFeedsUriPrefix, "content://$GMS_CORE_VENDOR_GROUP_ID.subscribedfeeds")
                 }
             }
 
@@ -152,9 +149,11 @@ fun microGSupportPatch(
         fun appPermissionTransform(string: String): String? = appPermissionReplacements[string]
 
         fun packageNameTransform(fromPackageName: String, toPackageName: String): (String) -> String? = { string ->
-            when (string) {
+            // The string is either only the authority, or a content URI with the authority.
+            when (string.removePrefix("content://").substringBefore('/')) {
                 "$fromPackageName.SuggestionProvider",
                 "$fromPackageName.fileprovider",
+                "$fromPackageName.mars.contentprovider.local_locked_media",
                     -> string.replace(fromPackageName, toPackageName)
 
                 else -> null
@@ -492,7 +491,7 @@ private object Constants {
     )
 
     /**
-     * All content provider authorities.
+     * All content provider authorities, and the authorities they are changed to.
      */
     val AUTHORITIES = setOf(
         "com.google.android.gms.auth.accounts",
@@ -501,6 +500,10 @@ private object Constants {
         "com.google.android.gms.phenotype",
         "com.google.android.gsf.gservices",
         "com.google.settings",
+    ).associateWith { it.replace("com.google", GMS_CORE_VENDOR_GROUP_ID) } + mapOf(
+        // No vendor prefix for whatever reason...
+        "subscribedfeeds" to "$GMS_CORE_VENDOR_GROUP_ID.subscribedfeeds",
+        PHOTOS_LOCKED_FOLDER_AUTHORITY to "$GMS_CORE_VENDOR_GROUP_ID.android.apps.photos.api.mars",
     )
 }
 
@@ -576,7 +579,7 @@ fun microGSupportResourcePatch(
                 "package=\"$fromPackageName" to "package=\"$packageName",
                 "android:authorities=\"$fromPackageName" to "android:authorities=\"$packageName",
                 "com.google.android.c2dm" to "$GMS_CORE_VENDOR_GROUP_ID.android.c2dm",
-                "com.google.android.libraries.photos.api.mars" to "$GMS_CORE_VENDOR_GROUP_ID.android.apps.photos.api.mars",
+                PHOTOS_LOCKED_FOLDER_AUTHORITY to AUTHORITIES.getValue(PHOTOS_LOCKED_FOLDER_AUTHORITY),
                 "</queries>" to "<package android:name=\"$GMS_CORE_VENDOR_GROUP_ID.android.gms\"/></queries>",
             )
 
