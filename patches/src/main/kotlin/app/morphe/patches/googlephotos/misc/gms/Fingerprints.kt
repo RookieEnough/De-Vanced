@@ -76,12 +76,18 @@ internal object IpProtectionCheckFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Matches PhenotypeFlag.get(). The check if the Phenotype provider can be used is inlined here.
+ */
 internal object PhenotypeFlagGetFingerprint : Fingerprint(
     strings = listOf(
         "Must call PhenotypeFlagInitializer.maybeInit() first",
     ),
 )
 
+/**
+ * Matches androidx.core.provider.FontProvider.getFontFamilyResult(), with getProvider() inlined.
+ */
 internal object FontProviderCertCheckFingerprint : Fingerprint(
     strings = listOf(
         "FontProvider.getProvider",
@@ -90,9 +96,11 @@ internal object FontProviderCertCheckFingerprint : Fingerprint(
     ),
 )
 
+/**
+ * Matches the code of MobileDataDownloadImpl.addFileGroupHelper(), which R8 merges into a larger method.
+ */
 internal object MddAddFileGroupOwnerCheckFingerprint : Fingerprint(
-    strings = listOf(
-        "MobileDataDownload",
-        "%s: Added group = '%s' with wrong owner package: '%s' v.s. '%s' ",
+    filters = listOf(
+        string("%s: Added group = '%s' with wrong owner package: '%s' v.s. '%s' "),
     ),
 )
