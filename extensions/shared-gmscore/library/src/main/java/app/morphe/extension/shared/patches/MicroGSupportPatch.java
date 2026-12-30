@@ -32,7 +32,6 @@ import app.morphe.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings("unused")
 public class MicroGSupportPatch {
-    private static final String GOOGLE_PHOTOS_PACKAGE_NAME = "com.google.android.apps.photos";
     private static final String GMS_CORE_PACKAGE_NAME
             = getGmsCoreVendorGroupId() + ".android.gms";
     private static final Uri GMS_CORE_PROVIDER
@@ -149,14 +148,6 @@ public class MicroGSupportPatch {
                 Utils.showToastLong("MicroG is not installed. Install it.");
                 open(getGmsCoreDownload());
                 return;
-            }
-
-            // Google Photos' current OneGoogle account UI asks newer Play Services APIs for the
-            // profile image. Keep this compatibility bridge strictly scoped to Photos. The bridge
-            // performs its own tolerant resource discovery, so installation must not depend on a
-            // single OneGoogle resource ID that may be renamed between Photos versions.
-            if (GOOGLE_PHOTOS_PACKAGE_NAME.equals(getOriginalPackageName())) {
-                GooglePhotosAccountAvatar.install(context);
             }
 
             // Check if GmsCore is whitelisted from battery optimizations.
