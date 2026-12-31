@@ -1,4 +1,7 @@
-/*
+/**
+ * Copyright 2026 De-Vanced
+ * https://github.com/RookieEnough/De-Vanced/pull/209
+ *
  * Forked from:
  * https://gitlab.com/ReVanced/revanced-patches/-/blob/main/patches/src/main/kotlin/app/revanced/patches/googlephotos/misc/gms/Fingerprints.kt
  */
@@ -71,4 +74,33 @@ internal object IpProtectionCheckFingerprint : Fingerprint(
             location = MatchAfterImmediately()
         )
     )
+)
+
+/**
+ * Matches PhenotypeFlag.get(). The check if the Phenotype provider can be used is inlined here.
+ */
+internal object PhenotypeFlagGetFingerprint : Fingerprint(
+    strings = listOf(
+        "Must call PhenotypeFlagInitializer.maybeInit() first",
+    ),
+)
+
+/**
+ * Matches androidx.core.provider.FontProvider.getFontFamilyResult(), with getProvider() inlined.
+ */
+internal object FontProviderCertCheckFingerprint : Fingerprint(
+    strings = listOf(
+        "FontProvider.getProvider",
+        "Found content provider ",
+        "No package found for authority: ",
+    ),
+)
+
+/**
+ * Matches the code of MobileDataDownloadImpl.addFileGroupHelper(), which R8 merges into a larger method.
+ */
+internal object MddAddFileGroupOwnerCheckFingerprint : Fingerprint(
+    filters = listOf(
+        string("%s: Added group = '%s' with wrong owner package: '%s' v.s. '%s' "),
+    ),
 )

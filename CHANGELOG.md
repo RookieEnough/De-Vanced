@@ -1,3 +1,10 @@
+## [2.0.1-dev.1](https://github.com/RookieEnough/De-Vanced/compare/v2.0.0...v2.0.1-dev.1) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* **Google Photos - MicroG support:** Bypass Phenotype, FontProvider, and MDD checks ([#209](https://github.com/RookieEnough/De-Vanced/issues/209)) ([f19863f](https://github.com/RookieEnough/De-Vanced/commit/f19863f33ed9f8ec5d3315f003cdad0feabdec56))
+* **Google Photos - MicroG support:** rewrite Locked Folder provider authorities in DEX ([#211](https://github.com/RookieEnough/De-Vanced/issues/211)) ([2a94cbb](https://github.com/RookieEnough/De-Vanced/commit/2a94cbb4c1a4b595e434a3945dc075a403d83b04))
+
 ## [2.0.0](https://github.com/RookieEnough/De-Vanced/compare/v1.8.0...v2.0.0) (2026-12-26)
 
 ### ⚠ BREAKING CHANGES
