@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-30T18:30:36",
-  "description": "## [2.0.1-dev.1](https://github.com/RookieEnough/De-Vanced/compare/v2.0.0...v2.0.1-dev.1) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* **Google Photos - MicroG support:** Bypass Phenotype, FontProvider, and MDD checks ([#209](https://github.com/RookieEnough/De-Vanced/issues/209)) ([f19863f](https://github.com/RookieEnough/De-Vanced/commit/f19863f33ed9f8ec5d3315f003cdad0feabdec56))\n* **Google Photos - MicroG support:** rewrite Locked Folder provider authorities in DEX ([#211](https://github.com/RookieEnough/De-Vanced/issues/211)) ([2a94cbb](https://github.com/RookieEnough/De-Vanced/commit/2a94cbb4c1a4b595e434a3945dc075a403d83b04))",
-  "download_url": "https://github.com/RookieEnough/De-Vanced/releases/download/v2.0.1-dev.1/patches-2.0.1-dev.1.mpp",
+  "created_at": "2026-12-31T20:34:41",
+  "description": "## [2.0.1](https://github.com/RookieEnough/De-Vanced/compare/v2.0.0...v2.0.1) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* **Google Photos - MicroG support:** Bypass Phenotype, FontProvider, and MDD checks ([#209](https://github.com/RookieEnough/De-Vanced/issues/209)) ([f19863f](https://github.com/RookieEnough/De-Vanced/commit/f19863f33ed9f8ec5d3315f003cdad0feabdec56))\n* **Google Photos - MicroG support:** rewrite Locked Folder provider authorities in DEX ([#211](https://github.com/RookieEnough/De-Vanced/issues/211)) ([2a94cbb](https://github.com/RookieEnough/De-Vanced/commit/2a94cbb4c1a4b595e434a3945dc075a403d83b04))",
+  "download_url": "https://github.com/RookieEnough/De-Vanced/releases/download/v2.0.1/patches-2.0.1.mpp",
   "signature_download_url": "",
-  "version": "2.0.1-dev.1",
+  "version": "2.0.1",
   "public_key": "EhJXTo3p5StItlucWxzN6Ddp8/rxhIhxgLGiGMyIrhs="
 }
